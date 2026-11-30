@@ -1,21 +1,18 @@
 .slideshow-wrap {
   width: 100%;
 }
-
 .slideshow {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   width: 100%;
   background: var(--charcoal);
-  transition: box-shadow .3s ease;
 }
 
 .slideshow__swiper {
   width: 100%;
   height: 100%;
 }
-
 .slideshow__group {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -38,7 +35,6 @@
 
 .slideshow__slide {
   object-fit: cover;
-  transition: transform .45s ease, filter .45s ease;
 }
 
 .slideshow__slide.is-contain {
@@ -60,37 +56,60 @@
 .slideshow__group.is-pair .slideshow__item:not(:first-child):not(:last-child) img {
   object-position: center;
 }
+.slideshow-wrap {
+  position: relative;
+}
+
 .slideshow__arrows {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 24px;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .slideshow__arrow {
+  --nudge: 28px;
+  --tx: 0;
+  --s: 1;
+  position: absolute;
+  top: 50%;
   display: grid;
   place-items: center;
-  padding: 8px;
+  width: 36px;
+  height: 44px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--lime);
   cursor: pointer;
+  pointer-events: auto;
+  transform: translate(var(--tx), -50%) scale(var(--s));
   transition: color .2s ease, transform .2s ease;
 }
 
+.slideshow__arrow:first-child {
+  --tx: calc(-50% - var(--nudge));
+  left: 0;
+}
+
+.slideshow__arrow:last-child {
+  --tx: calc(50% + var(--nudge));
+  right: 0;
+}
+
 .slideshow__arrow svg {
-  width: 36px;
-  height: 40px;
-  filter: drop-shadow(5px 6px 4px rgb(0 0 0 / 40%));
+  width: 16px;
+  height: 18px;
+  filter: drop-shadow(2px 3px 3px rgb(0 0 0 / 40%));
 }
 
 .slideshow__arrow:hover {
+  --s: 1.1;
   color: var(--leaf);
-  transform: scale(1.06);
 }
 
 .slideshow__arrow:active {
-  transform: scale(.96);
+  --s: .95;
 }
 
 .slideshow__arrow:focus-visible {
@@ -99,25 +118,15 @@
 }
 
 @media (min-width: 768px) {
-  .slideshow__arrows {
-    gap: 48px;
-    margin-top: 32px;
+  .slideshow__arrow {
+    --nudge: 30px;
+    width: 44px;
+    height: 56px;
   }
 
   .slideshow__arrow svg {
-    width: 50px;
-    height: 56px;
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .slideshow:hover {
-    box-shadow:
-      0 0 0 2px var(--lime),
-      0 0 26px rgb(219 255 53 / 22%);
-  }
-
-  .slideshow:hover .slideshow__slide {
-    transform: scale(1.012);
-    filter: brightness(1.07) saturate(1.06);
+    width: 22px;
+    height: 25px;
+    filter: drop-shadow(3px 4px 4px rgb(0 0 0 / 40%));
   }
 }

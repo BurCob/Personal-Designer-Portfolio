@@ -110,3 +110,19 @@
     font-size: 14px;
   }
 }
+.faq-item .faq-item__head {
+  display: flex;
+  align-items: center;
+}
+
+.faq-item .faq-item__q {
+  align-self: center;
+  margin: 0;
+}
+.faq-item__head {
+  align-items: center !important;
+}
+
+.faq-item__q {
+  align-self: center !important;
+}

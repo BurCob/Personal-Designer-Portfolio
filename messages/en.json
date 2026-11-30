@@ -261,7 +261,7 @@
   "successMessage": "Your inquiry has been sent successfully!",
   "serverError": "Something went wrong. Please try again.",
   "serverErrorFallback": "Failed to send inquiry.",
-  "formNote": "Required fields use *. Hints appear on focus; errors appear after leaving an invalid field or trying to send. Keep entered values while correcting errors."
+  "formNote": "Required fields use *.\n\nYour data is used only to respond to your request."
 },
 "mobileWorksAlt": {
   "5": ["Mobile app screen"],

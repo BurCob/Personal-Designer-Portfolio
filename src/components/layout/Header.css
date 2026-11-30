@@ -642,3 +642,8 @@
     box-sizing: border-box;
   }
 }
+@media (max-width: 767px) {
+  .header__cta {
+    box-shadow: 0 6px 16px rgb(0 0 0 / 28%);
+  }
+}
