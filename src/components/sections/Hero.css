@@ -73,13 +73,15 @@
 .hero__accent {
   position: relative;
   z-index: 6;
-  display: block;
-  margin-top: -.12em;
-  margin-inline: calc(var(--pad-x) * -1);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
   min-width: 0;
+  margin-top: -.12em;
+  margin-inline: 0;
   font-size: var(--hero-lime-size);
   color: var(--lime);
-  text-align: center;
   white-space: nowrap;
   transform-origin: center top;
   will-change: transform;
@@ -87,8 +89,8 @@
 
 .hero__accent-main {
   position: relative;
-  z-index: 2;
-  display: inline-block;
+  display: block;
+  flex: 0 0 auto;
   width: max-content;
   white-space: nowrap;
 }
@@ -103,20 +105,16 @@
 .hero__side p {
   grid-column: 2;
   grid-row: 3;
-
   position: relative;
   z-index: 3;
-
   min-width: 0;
   margin-top: 20px;
-
   font-size: 16px;
   line-height: 1.45;
 }
 
 .hero__side .btn {
   grid-column: 1 / -1;
-
   position: relative;
   z-index: 3;
 }

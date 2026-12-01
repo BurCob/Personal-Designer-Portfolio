@@ -37,38 +37,80 @@ export default function Hero() {
       mm.add(
         {
           desktop: "(min-width: 768px)",
-          mobile: "(max-width: 767px)",
-          reducedMotion: "(prefers-reduced-motion: reduce)",
+          mobile: "(width < 768px)",
+          reducedMotion:
+            "(prefers-reduced-motion: reduce)",
         },
         (context) => {
           const { mobile, reducedMotion } =
             context.conditions!;
-
-          const maxScale = reducedMotion
-            ? 1
-            : mobile
-              ? 1.13
-              : 1.13;
 
           const originalFontSize = front.style.fontSize;
 
           let active = true;
           let lastWidth = hero.clientWidth;
 
-      
+
           const fitAccent = () => {
             front.style.fontSize = originalFontSize;
-            const baseSize = parseFloat(
-              getComputedStyle(front).fontSize
-            );
-            const available = hero.clientWidth;
-            const textWidth = main.offsetWidth;
-            if (available > 0 && textWidth > 0) {
-              front.style.fontSize = `${(baseSize * available) / textWidth
-
+          
+            const style = getComputedStyle(hero);
+            const paddingLeft = parseFloat(style.paddingLeft);
+            const paddingRight = parseFloat(style.paddingRight);
+            const availableWidth =
+              hero.clientWidth - paddingLeft - paddingRight;
+            if (availableWidth <= 0) return;
+            for (let i = 0; i < 4; i++) {
+              
+              const textWidth = main.offsetWidth;
+              const fontSize = parseFloat(
+                getComputedStyle(front).fontSize
+              );
+              if (!textWidth) break;
+              front.style.fontSize = `${fontSize * ((availableWidth + 15) / textWidth)
                 }px`;
             }
           };
+
+          const getAccentScale = () => {
+            if (reducedMotion) return 1;
+
+            const text =
+              main.textContent?.trim().toUpperCase() || "";
+
+            const textWidth = main.offsetWidth;
+            if (!text.length || !textWidth) return 1;
+
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return 1.22;
+
+            const style = getComputedStyle(main);
+            ctx.font = [
+              style.fontWeight,
+              style.fontSize,
+              style.fontFamily,
+            ].join(" ");
+
+            const firstWidth = ctx.measureText(
+              text[0]
+            ).width;
+
+            const lastWidth = ctx.measureText(
+              text[text.length - 1]
+            ).width;
+
+            const visibleWidth =
+              textWidth - (firstWidth + lastWidth) / 2;
+
+            if (visibleWidth <= 0) return 1;
+
+            return Math.max(
+              1,
+              hero.clientWidth / visibleWidth
+            );
+          };
+
           fitAccent();
 
           if (!reducedMotion) {
@@ -76,6 +118,7 @@ export default function Hero() {
               defaults: {
                 ease: "none",
               },
+
               scrollTrigger: {
                 trigger: hero,
                 start: 0,
@@ -112,7 +155,7 @@ export default function Hero() {
               },
               {
                 y: mobile ? 18 : 38,
-                scale: maxScale,
+                scale: getAccentScale,
                 transformOrigin: "center top",
                 duration: 1,
               },
@@ -130,6 +173,7 @@ export default function Hero() {
           });
 
           observer.observe(hero);
+
 
           void document.fonts.ready.then(() => {
             if (!active) return;
@@ -221,6 +265,7 @@ export default function Hero() {
     </section>
   );
 }
+
 
 
 
