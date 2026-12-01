@@ -28,9 +28,9 @@
   z-index: 2;
 }
 
-.faq__cat .cat-art img {
+/* .faq__cat .cat-art img {
   filter: drop-shadow(0 0 1px var(--ink));
-}
+} */
 
 @media (min-width: 768px) {
   .faq {

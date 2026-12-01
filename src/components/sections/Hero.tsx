@@ -47,8 +47,8 @@ export default function Hero() {
           const maxScale = reducedMotion
             ? 1
             : mobile
-              ? 1.22
-              : 1.28;
+              ? 1.13
+              : 1.13;
 
           const originalFontSize = front.style.fontSize;
 
@@ -58,25 +58,17 @@ export default function Hero() {
       
           const fitAccent = () => {
             front.style.fontSize = originalFontSize;
-
             const baseSize = parseFloat(
               getComputedStyle(front).fontSize
             );
-
-            const available = front.clientWidth - 8;
+            const available = hero.clientWidth;
             const textWidth = main.offsetWidth;
-
             if (available > 0 && textWidth > 0) {
-              front.style.fontSize = `${
-                Math.min(
-                  baseSize,
-                  (baseSize * available) /
-                    (textWidth * maxScale)
-                )
-              }px`;
+              front.style.fontSize = `${(baseSize * available) / textWidth
+
+                }px`;
             }
           };
-
           fitAccent();
 
           if (!reducedMotion) {
