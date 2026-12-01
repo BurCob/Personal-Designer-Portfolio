@@ -31,7 +31,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   :root {
     --pad-x: 64px;
     --pad-y: 120px;

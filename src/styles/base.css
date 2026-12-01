@@ -9,15 +9,18 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
+  max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
   font-family: var(--ff-body);
+  max-width: 100%;
   font-size: 16px;
   line-height: 1.5;
   background: var(--ink);
   color: var(--offwhite);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 

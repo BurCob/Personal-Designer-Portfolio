@@ -80,7 +80,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .service {
     grid-template-columns: 140px 1.1fr 1fr 260px;
     align-items: center;

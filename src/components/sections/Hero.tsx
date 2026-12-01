@@ -3,146 +3,237 @@
 import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Button from "../ui/Button";
 import CatArt, { CAT_FACE } from "../ui/Cat";
 
-gsap.registerPlugin(useGSAP);
-let hasPlayedIntro = false;
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Hero() {
   const t = useTranslations("Hero");
   const locale = useLocale();
-  const isUk = locale === "uk" || locale === "ua";
 
   const heroRef = useRef<HTMLElement>(null);
   const backRef = useRef<HTMLSpanElement>(null);
   const frontRef = useRef<HTMLSpanElement>(null);
-  const lastWordRef = useRef<HTMLSpanElement>(null);
-  const echoRef = useRef<HTMLSpanElement>(null);
+  const mainRef = useRef<HTMLSpanElement>(null);
 
   const words = t("accent").trim().split(/\s+/);
   const lastWord = words.pop() || "";
   const firstWords = words.join(" ");
 
-  useGSAP(() => {
-    const back = backRef.current;
-    const front = frontRef.current;
-    const last = lastWordRef.current;
-    const echo = echoRef.current;
+  useGSAP(
+    () => {
+      const hero = heroRef.current;
+      const back = backRef.current;
+      const front = frontRef.current;
+      const main = mainRef.current;
 
-    if (!back || !front || !last) return;
+      if (!hero || !back || !front || !main) return;
 
-    const mm = gsap.matchMedia();
+      const mm = gsap.matchMedia();
 
-    mm.add({
-      desktop: "(min-width: 768px)",
-      mobile: "(width < 768px)",
-      reducedMotion: "(prefers-reduced-motion: reduce)",
-    }, (context) => {
-      const { mobile, reducedMotion } = context.conditions!;
+      mm.add(
+        {
+          desktop: "(min-width: 768px)",
+          mobile: "(max-width: 767px)",
+          reducedMotion: "(prefers-reduced-motion: reduce)",
+        },
+        (context) => {
+          const { mobile, reducedMotion } =
+            context.conditions!;
 
-      const backFinal = {
-        scale: mobile ? 41 / 34 : 152 / 129,
-        y: mobile ? "4vw" : "0vw",
-        transformOrigin: "left top",
-      };
+          const maxScale = reducedMotion
+            ? 1
+            : mobile
+              ? 1.22
+              : 1.28;
 
-      const frontFinal = {
-        scale: mobile
-          ? (isUk ? 78 / 59 : 83 / 68)
-          : (isUk ? 288 / 224 : 329 / 257),
-         y: mobile ? "5vw" : isUk ? "5.5vw" : "1.3vw",
-        transformOrigin: "center top",
-      };
+          const originalFontSize = front.style.fontSize;
 
-      gsap.set(last, { opacity: 1 });
-      if (echo) gsap.set(echo, { opacity: 0, yPercent: -20 });
+          let active = true;
+          let lastWidth = hero.clientWidth;
 
-      if (hasPlayedIntro || reducedMotion) {
-        hasPlayedIntro = true;
-        gsap.set(back, backFinal);
-        gsap.set(front, frontFinal);
-        return;
-      }
+      
+          const fitAccent = () => {
+            front.style.fontSize = originalFontSize;
 
-      const timeline = gsap.timeline({
-        delay: 0.25,
-        repeat: 0,
-        defaults: { duration: 3, ease: "power2.inOut" },
-        onStart: () => { hasPlayedIntro = true; },
-      });
+            const baseSize = parseFloat(
+              getComputedStyle(front).fontSize
+            );
 
-      timeline.fromTo(back, {
-        scale: 1,
-        y: 0,
-        transformOrigin: "left top",
-      }, backFinal, 0);
+            const available = front.clientWidth - 8;
+            const textWidth = main.offsetWidth;
 
-      timeline.fromTo(front, {
-        scale: 1,
-        y: 0,
-        transformOrigin: "center center",
-      }, frontFinal, 0);
+            if (available > 0 && textWidth > 0) {
+              front.style.fontSize = `${
+                Math.min(
+                  baseSize,
+                  (baseSize * available) /
+                    (textWidth * maxScale)
+                )
+              }px`;
+            }
+          };
 
-      if (mobile && echo && firstWords) {
-        timeline.to(last, { opacity: 0.25, duration: 0.65 }, 0.35);
-        timeline.to(echo, {
-          opacity: 0.85,
-          yPercent: 0,
-          duration: 0.8,
-          ease: "power2.out",
-        }, 0.35);
-        timeline.to(last, { opacity: 1, duration: 0.9 }, 1.6);
-        timeline.to(echo, {
-          opacity: 0,
-          yPercent: -20,
-          duration: 0.9,
-        }, 1.6);
-      }
-    });
+          fitAccent();
 
-    return () => mm.revert();
-  }, {
-    scope: heroRef,
-    dependencies: [locale],
-    revertOnUpdate: true,
-  });
+          if (!reducedMotion) {
+            const timeline = gsap.timeline({
+              defaults: {
+                ease: "none",
+              },
+              scrollTrigger: {
+                trigger: hero,
+                start: 0,
+                end: () =>
+                  `+=${Math.max(
+                    180,
+                    window.innerHeight * 0.4
+                  )}`,
+                scrub: 0.4,
+                invalidateOnRefresh: true,
+              },
+            });
+
+            timeline.fromTo(
+              back,
+              {
+                y: 0,
+                scale: 1,
+              },
+              {
+                y: mobile ? 12 : 20,
+                scale: mobile ? 1.12 : 1.17,
+                transformOrigin: "left top",
+                duration: 1,
+              },
+              0
+            );
+
+            timeline.fromTo(
+              front,
+              {
+                y: 0,
+                scale: 1,
+              },
+              {
+                y: mobile ? 18 : 38,
+                scale: maxScale,
+                transformOrigin: "center top",
+                duration: 1,
+              },
+              0
+            );
+          }
+
+          const observer = new ResizeObserver(() => {
+            if (hero.clientWidth === lastWidth) return;
+
+            lastWidth = hero.clientWidth;
+
+            fitAccent();
+            ScrollTrigger.refresh();
+          });
+
+          observer.observe(hero);
+
+          void document.fonts.ready.then(() => {
+            if (!active) return;
+
+            fitAccent();
+            ScrollTrigger.refresh();
+          });
+
+          return () => {
+            active = false;
+            observer.disconnect();
+            front.style.fontSize = originalFontSize;
+          };
+        }
+      );
+
+      return () => mm.revert();
+    },
+    {
+      scope: heroRef,
+      dependencies: [locale],
+      revertOnUpdate: true,
+    }
+  );
 
   return (
-    <section ref={heroRef} className="hero" id="top" data-locale={locale}>
+    <section
+      ref={heroRef}
+      className="hero"
+      id="top"
+      data-locale={locale}
+    >
       <ul className="hero__tags">
         <li>{t("tagline")}</li>
-        <li><span className="dot" />{t("status")}</li>
+
+        <li>
+          <span className="dot" />
+          {t("status")}
+        </li>
       </ul>
 
       <h1 className="hero__title">
         <span ref={backRef} className="hero__line">
-          {t("headline")}<br />{t("headlineSecond")}
+          {t("headline")}
+          <br />
+          {t("headlineSecond")}
         </span>
+
         <span ref={frontRef} className="hero__accent">
-          <span className="hero__accent-main">
-            {firstWords}{firstWords && " "}
-            <span ref={lastWordRef} className="hero__accent-last">{lastWord}</span>
-          </span>
-          {firstWords && (
-            <span ref={echoRef} className="hero__accent-echo" aria-hidden="true">
+          <span
+            ref={mainRef}
+            className="hero__accent-main"
+          >
+            {firstWords}
+            {firstWords && " "}
+
+            <span className="hero__accent-last">
               {lastWord}
             </span>
-          )}
+          </span>
         </span>
       </h1>
 
       <div className="hero__side">
         <p>{t("description")}</p>
-        <Button href="#brief" icon className="btn--wide">{t("create")}</Button>
-        <Button href="#works" variant="outline" className="btn--wide">{t("portfolio")}</Button>
+
+        <Button
+          href="#brief"
+          icon
+          className="btn--wide"
+        >
+          {t("create")}
+        </Button>
+
+        <Button
+          href="#works"
+          variant="outline"
+          className="btn--wide"
+        >
+          {t("portfolio")}
+        </Button>
       </div>
 
-      <CatArt className="hero__cat" src="/images/cat.svg" {...CAT_FACE} />
+      <CatArt
+        className="hero__cat"
+        src="/images/cat.svg"
+        {...CAT_FACE}
+      />
     </section>
   );
 }
+
+
+
+
+
 
 
 

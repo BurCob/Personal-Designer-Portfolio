@@ -50,7 +50,6 @@
   position: absolute;
   right: calc(var(--pad-x) * -1);
   bottom: calc(100% + 83px);
-  /* мобільний: кіт над текстом */
   width: 50vw;
   height: 29vw;
   overflow: hidden;
@@ -87,7 +86,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .works__title {
     font-size: var(--fs-heading);
   }
@@ -212,7 +211,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .case__title {
     font-size: var(--fs-heading);
   }

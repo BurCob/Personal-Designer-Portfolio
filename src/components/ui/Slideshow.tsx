@@ -148,7 +148,7 @@ export default function Slideshow({
           className="slideshow__swiper"
           modules={[A11y, Autoplay, Keyboard]}
           slidesPerView={1}
-          speed={700}
+          speed={350}
           rewind
           grabCursor
           keyboard={{ enabled: true }}
@@ -157,7 +157,7 @@ export default function Slideshow({
               ? {
                   delay: interval,
                   disableOnInteraction: false,
-                  pauseOnMouseEnter: true,
+                  pauseOnMouseEnter: false,
                 }
               : false
           }

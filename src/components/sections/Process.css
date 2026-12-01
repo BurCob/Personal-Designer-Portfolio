@@ -38,7 +38,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .h2.process__title {
     font-size: 80px;
   }

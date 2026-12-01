@@ -9,6 +9,7 @@
   background: var(--ink);
   container-type: inline-size;
 }
+
 .hero__tags {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -88,12 +89,15 @@
   z-index: 6;
   display: block;
   margin-top: -.12em;
-  margin-left: -.04em;
+  margin-left: 0;
+  text-align: center;
+  min-width: 0;
   font-size: var(--hero-lime-size);
   color: var(--lime);
   white-space: nowrap;
   transform-origin: center top;
 }
+
 .hero__side {
   display: contents;
 }
@@ -186,7 +190,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .hero {
     min-height: min(94.72vw, 1726px);
     padding-bottom: 80px;
@@ -244,11 +248,13 @@
   .hero__side .btn+.btn {
     margin-top: 41px;
   }
+
   .hero__accent {
-    margin-inline: calc(var(--pad-x) * -1);
+    margin-inline: 0;
     text-align: center;
   }
 }
+
 .hero {
   --hero-white-size: 34px;
   --hero-lime-size: 68px;
@@ -262,30 +268,13 @@
 .hero__accent-main {
   position: relative;
   z-index: 2;
-  display: block;
+  display: inline-block;
+  width: max-content;
   white-space: nowrap;
 }
 
 .hero__accent-last {
   display: inline-block;
-}
-
-.hero__accent-echo {
-  display: none;
-  position: absolute;
-  z-index: 1;
-  top: .95em;
-  left: 0;
-  opacity: 0;
-  font: inherit;
-  color: inherit;
-  pointer-events: none;
-}
-
-@media (width < 768px) {
-  .hero__accent-echo {
-    display: block;
-  }
 }
 
 @media (min-width: 768px) {
@@ -297,12 +286,6 @@
   .hero[data-locale="uk"],
   .hero[data-locale="ua"] {
     --hero-lime-size: clamp(59px, 15.555555556vw, 224px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__accent-echo {
-    display: none;
   }
 }
 
@@ -320,5 +303,81 @@
   .hero[data-locale="uk"] .hero__title,
   .hero[data-locale="ua"] .hero__title {
     padding-bottom: 9vw;
+  }
+}
+
+.hero__title {
+  padding-bottom: max(12vw, 32px);
+}
+
+@media (min-width: 768px) {
+  .hero__title {
+    padding-bottom: max(7vw, 60px);
+  }
+}
+.hero__title {
+  min-width: 0;
+  overflow: visible;
+  padding-bottom: max(12vw, 32px);
+}
+
+.hero__line {
+  transform-origin: left top;
+  will-change: transform;
+}
+
+.hero__accent {
+  display: block;
+  position: relative;
+  z-index: 6;
+
+  margin-top: -.12em;
+  margin-inline: 0;
+
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.hero__accent-main {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.hero__accent-last {
+  display: inline-block;
+}
+.hero__accent-echo {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hero__title {
+    padding-bottom: max(7vw, 60px);
+  }
+
+  .hero__accent {
+    margin-inline: 0;
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .hero[data-locale="uk"] .hero__title,
+  .hero[data-locale="ua"] .hero__title {
+    padding-bottom: max(9vw, 60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__line,
+  .hero__accent {
+    will-change: auto;
   }
 }

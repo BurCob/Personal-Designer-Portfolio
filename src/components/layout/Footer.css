@@ -26,15 +26,18 @@
 .footer__body {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  min-width: 0;
+  align-items: flex-end;
+    flex: 1;
+    gap: 20px;
+    min-width: 0;
+    text-align: right;
 }
 
 .footer ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 10px 12px;
   margin: 0;
   padding: 0;
@@ -43,6 +46,7 @@
 
 .footer p {
   font-size: 11px;
+  text-align: right;
 }
 
 .footer a:hover {
@@ -65,7 +69,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .footer {
     align-items: flex-start;
     padding: 28px var(--pad-x) 120px;

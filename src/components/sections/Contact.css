@@ -171,7 +171,7 @@
 
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .contact {
     grid-template-columns: 1fr 1fr;
     gap: 120px;

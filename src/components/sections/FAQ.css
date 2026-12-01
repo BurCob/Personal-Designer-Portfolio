@@ -53,7 +53,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .faq {
     gap: 120px;
   }
@@ -64,5 +64,42 @@
 
   .faq__cat {
     width: 29vw;
+  }
+}
+@media (max-width: 767px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    overflow: hidden;
+  }
+
+  .faq__left {
+    position: relative;
+    min-width: 0;
+  }
+
+  .faq__left .h2 {
+    position: relative;
+    z-index: 3;
+    font-size: clamp(40px, 12vw, 54px);
+    line-height: 1;
+    letter-spacing: -.05em;
+    max-width: 72%;
+    white-space: normal;
+    text-wrap: wrap;
+  }
+
+  .faq__left p {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .faq__cat {
+  position: absolute;
+    top: calc(var(--pad-y) - 18px);
+    right: 1vw;
+    width: 38vw;
+    z-index: 2;
   }
 }

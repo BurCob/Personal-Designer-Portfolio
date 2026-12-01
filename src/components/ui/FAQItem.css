@@ -87,7 +87,7 @@
   }
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1200px) {
   .faq-item__head {
     padding: 20px 0;
     gap: 40px;

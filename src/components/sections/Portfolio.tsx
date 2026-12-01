@@ -60,7 +60,7 @@ const localizedWorks = works.map((slide, index) => ({
           <Slideshow
             slides={localizedWorks}
             ratio="16 / 9"
-            interval={3500}
+            interval={2000}
             controls
           />
         </div>
