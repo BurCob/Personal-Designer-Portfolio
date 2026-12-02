@@ -3,7 +3,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "logoLabel": "Tetiana Yashchyshyna",
-    "create": "Let's create"
+    "create": "Let's create",
+    "skip": "Skip to content"
   },
   "Navigation": {
     "about": "About me",
@@ -13,7 +14,8 @@
     "faq": "FAQ",
     "brief": "Brief",
     "label": "Main navigation",
-    "mobileLabel": "Mobile navigation"
+    "mobileLabel": "Mobile navigation",
+    "language": "Language"
   },
   "Hero": {
     "tagline": "Strategy / Web design / Digital experiences",
@@ -38,6 +40,7 @@
     "cardTitle": "Every detail has its place",
     "cardSubtitle": "A clear idea, beautifully made.",
     "showPhoto": "Show photo",
+    "photoAlt": "Portrait of Tetiana Yashchyshyna",
     "title": "Hi, I'm Tetiana",
     "subtitle": "Your design partner",
     "paragraph1": "I'm an independent digital designer working at the intersection of strategy, identity, and the web. I help businesses turn their ideas into clear, functional, and visually distinctive digital experiences.",
@@ -261,7 +264,21 @@
   "successMessage": "Your inquiry has been sent successfully!",
   "serverError": "Something went wrong. Please try again.",
   "serverErrorFallback": "Failed to send inquiry.",
-  "formNote": "Required fields use *.\n\nYour data is used only to respond to your request."
+  "formNote": "Required fields use *.\n\nYour data is used only to respond to your request.",
+  "honeypot": "Leave this field blank"
+},
+"Meta": {
+  "title": "Tetiana — Independent web designer",
+  "description": "Tetiana Yashchyshyna, independent web designer. Thoughtful websites and digital experiences that help your brand grow.",
+  "jobTitle": "Independent web designer",
+  "personName": "Tetiana Yashchyshyna"
+},
+"Slideshow": {
+  "label": "Selected design projects",
+  "prev": "Previous project",
+  "next": "Next project",
+  "pause": "Pause slideshow",
+  "play": "Play slideshow"
 },
 "mobileWorksAlt": {
   "5": ["Mobile app screen"],

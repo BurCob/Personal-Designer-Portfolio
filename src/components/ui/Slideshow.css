@@ -112,9 +112,27 @@
   --s: .95;
 }
 
-.slideshow__arrow:focus-visible {
+.slideshow__arrow:focus-visible,
+.slideshow__pause:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 2px;
+}
+
+.slideshow__pause {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  border: 0;
+  background: rgb(16 17 16 / 72%);
+  color: var(--lime);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 @media (min-width: 768px) {

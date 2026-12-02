@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -22,6 +22,25 @@ export default function Hero() {
   const words = t("accent").trim().split(/\s+/);
   const lastWord = words.pop() || "";
   const firstWords = words.join(" ");
+
+  useLayoutEffect(() => {
+    const hero = heroRef.current;
+    const front = frontRef.current;
+    const main = mainRef.current;
+    if (!hero || !front || !main) return;
+
+    const style = getComputedStyle(hero);
+    const available =
+      hero.clientWidth -
+      parseFloat(style.paddingLeft) -
+      parseFloat(style.paddingRight);
+    const textWidth = main.offsetWidth;
+    if (available <= 0 || !textWidth) return;
+
+    const fontSize = parseFloat(getComputedStyle(front).fontSize);
+    if (!fontSize) return;
+    front.style.fontSize = `${fontSize * ((available + 15) / textWidth)}px`;
+  }, [locale]);
 
   useGSAP(
     () => {
@@ -260,6 +279,7 @@ export default function Hero() {
       <CatArt
         className="hero__cat"
         src="/images/cat.svg"
+        priority
         {...CAT_FACE}
       />
     </section>

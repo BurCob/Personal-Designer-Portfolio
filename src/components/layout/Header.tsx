@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Navigation from "./Navigation";
@@ -13,6 +13,8 @@ import LanguageSwitcher from "../ui/LanguageSwitcher";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   const t = useTranslations("Header");
   const nav = useTranslations("Navigation");
@@ -29,13 +31,40 @@ export default function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     document.body.classList.toggle("menu-open", open);
+    document.querySelector("main")?.toggleAttribute("inert", open);
+    document.querySelector("footer")?.toggleAttribute("inert", open);
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+
+      if (!open || e.key !== "Tab") return;
+
+      const panel = panelRef.current;
+      if (!panel) return;
+
+      const items = [
+        ...panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      ];
+      if (!items.length) return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+
+      if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !panel.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
 
     const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
+      if (window.innerWidth >= 1200) setOpen(false);
     };
 
     window.addEventListener("keydown", onKey);
@@ -44,8 +73,21 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
       document.body.classList.remove("menu-open");
+      document.querySelector("main")?.removeAttribute("inert");
+      document.querySelector("footer")?.removeAttribute("inert");
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const burger = burgerRef.current;
+    panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+
+    return () => {
+      burger?.focus();
     };
   }, [open]);
 
@@ -53,6 +95,7 @@ export default function Header() {
     <>
       <header className="header">
         <button
+          ref={burgerRef}
           type="button"
           className="header__burger"
           aria-label={open ? t("closeMenu") : t("openMenu")}
@@ -114,6 +157,7 @@ export default function Header() {
         />
 
         <nav
+          ref={panelRef}
           className="mobile-menu__panel"
           aria-label={nav("mobileLabel")}
         >

@@ -10,7 +10,10 @@
   --error: #ff5a4d;
   --olive: #a3b82c;
   --ff-body: var(--font-inter), "Inter", system-ui, sans-serif;
-  --ff-head: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  /* Space Grotesk has no Cyrillic. Inter is already loaded and covers those glyphs. */
+  --ff-head: var(--font-grotesk), var(--font-inter), "Space Grotesk", "Inter", system-ui, sans-serif;
+  --leaf-text: #4a781c;
+  --hint: #a3aaa1;
   --pad-x: 20px;
   --pad-y: 56px;
   --header-h: 96px;

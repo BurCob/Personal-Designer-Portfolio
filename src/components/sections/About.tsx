@@ -24,7 +24,7 @@ export default function About() {
               <span>{t("chips.detail")}</span>
             </p>
 
-            <h3>{t("cardTitle")}</h3>
+            <p className="about__card-title">{t("cardTitle")}</p>
 
             <p className="about__card-sub">
               {t("cardSubtitle")}
@@ -61,11 +61,11 @@ export default function About() {
 
             <Image
               className="about__figure-photo"
-              src="/about/photo.png"
-              alt="Tetiana"
+              src="/about/photo.webp"
+              alt={t("photoAlt")}
               width={440}
               height={580}
-              unoptimized
+              sizes="(max-width: 767px) 70vw, 241px"
             />
           </button>
         </Reveal>

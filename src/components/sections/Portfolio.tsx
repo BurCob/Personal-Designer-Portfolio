@@ -87,7 +87,7 @@ const localizedWorks = works.map((slide, index) => ({
                 alt={s.alt}
                 fill
                 sizes="(min-width: 1440px) 632px, 100vw"
-                quality={90}
+                quality={75}
               />
             </div>
           ))}

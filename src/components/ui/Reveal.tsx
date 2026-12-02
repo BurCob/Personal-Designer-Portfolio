@@ -28,7 +28,8 @@ export default function Reveal({
     if (!element) return;
 
     if (!("IntersectionObserver" in window)) {
-      return;
+      const frame = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(

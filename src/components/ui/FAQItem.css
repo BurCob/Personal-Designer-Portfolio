@@ -37,10 +37,15 @@
 }
 
 .faq-item__body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height .35s ease;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s ease;
   padding-left: 88px;
+}
+
+.faq-item__body p {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .faq-item__body p {
@@ -52,11 +57,16 @@
 
 .faq-item:hover .faq-item__head,
 .faq-item.is-open .faq-item__head {
-  color: var(--leaf);
+  color: var(--leaf-text);
+}
+
+.faq-item__head:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .faq-item.is-open .faq-item__body {
-  max-height: 240px;
+  grid-template-rows: 1fr;
 }
 
 @media (min-width: 768px) {

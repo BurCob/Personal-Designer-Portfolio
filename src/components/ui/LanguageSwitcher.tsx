@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition, useOptimistic } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,7 @@ export default function LanguageSwitcher({
   className?: string;
 }) {
   const locale = useLocale();
+  const t = useTranslations("Navigation");
   const router = useRouter();
   const pathname = usePathname();
 
@@ -47,7 +48,7 @@ export default function LanguageSwitcher({
     <div
       className={cn("lang", className)}
       role="group"
-      aria-label="Language"
+      aria-label={t("language")}
     >
       {locales.map((code) => (
         <button

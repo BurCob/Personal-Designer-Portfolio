@@ -4,13 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import SectionLabel from "../ui/SectionLabel";
 import Icon from "../ui/icon/Icon";
-
-const socials = [
-  { name: "Behance", icon: "behance", href: "https://www.behance.net/TetianaYashchyna" },
-  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/tetiana-yashchyshyna-299292380/uk" },
-  { name: "Gmail", icon: "google", href: "mailto:tetianayashchyshyna94@gmail.com" },
-  { name: "Telegram", icon: "telegram", href: "https://t.me/y_taniart" },
-];
+import { socials } from "@/data/profile";
 
 type FieldName = "name" | "email" | "need" | "budget" | "message";
 type Values = Record<FieldName, string>;
@@ -34,6 +28,7 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [serverError, setServerError] = useState("");
+  const [honey, setHoney] = useState("");
 
   const hints: Record<FieldName, string> = {
     name: t("hints.name"),
@@ -156,7 +151,7 @@ export default function Contact() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, leave_blank: honey }),
       });
 
       if (!response.ok) {
@@ -212,12 +207,27 @@ export default function Contact() {
       <form className="form" onSubmit={onSubmit} noValidate>
         <h3>{t("formTitle")}</h3>
 
+        <div className="form__honey" aria-hidden="true">
+          <label>
+            {t("honeypot")}
+            <input
+              type="text"
+              name="leave_blank"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+            />
+          </label>
+        </div>
+
         <div className="form__row">
           <label className={fieldClass("name")}>
             {t("fields.name")} *
             <input
               id="name"
               name="name"
+              autoComplete="name"
               required
               maxLength={100}
               placeholder={t("placeholders.name")}
@@ -240,6 +250,7 @@ export default function Contact() {
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
               required
               maxLength={254}
               placeholder={t("placeholders.email")}
@@ -309,7 +320,7 @@ export default function Contact() {
           {fieldFeedback("message")}
         </label>
 
-        <button type="submit" className="form__submit" disabled={sending}>
+        <button type="submit" className="form__submit" disabled={sending} aria-busy={sending}>
           {sending
             ? t("sending")
             : sent
