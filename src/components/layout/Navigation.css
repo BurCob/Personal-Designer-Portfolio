@@ -92,10 +92,16 @@
 
     .nav ul:first-child {
         left: 21.85%;
+        right: calc(50% + var(--header-clear, 130px));
+        justify-content: flex-end;
+        gap: clamp(10px, 1.2vw, 28px);
     }
 
     .nav ul:last-child {
-        right: calc(var(--header-inset) + var(--lang-w) + var(--header-action-gap) + var(--header-cta-w) + var(--header-nav-gap));
+        left: calc(50% + var(--header-clear, 130px));
+        right: calc(var(--header-inset, 2.78%) + var(--lang-w, 96px) + var(--header-action-gap, 12px) + var(--header-cta-w, 185px) + 8px);
+        justify-content: flex-start;
+        gap: clamp(8px, 1vw, 20px);
     }
 
     .nav a {
@@ -108,12 +114,17 @@
 
     .header:lang(uk) .nav ul,
     .header:lang(ua) .nav ul {
-        gap: 24px;
+        gap: clamp(6px, 0.7vw, 14px);
     }
 
     .header:lang(uk) .nav ul:first-child,
     .header:lang(ua) .nav ul:first-child {
-        left: 20.5%;
+        left: 19%;
+    }
+
+    .header:lang(uk) .nav a,
+    .header:lang(ua) .nav a {
+        font-size: clamp(11px, 0.78vw, 14px);
     }
 
     .nav__spacer {

@@ -69,11 +69,13 @@ export default function CatArt({
   eyes,
   mouth,
   className,
+  priority = false,
 }: {
   src: string;
   eyes?: EyeSpec[];
   mouth?: MouthSpec;
   className?: string;
+  priority?: boolean;
 }) {
   return (
     <div className={className}>
@@ -84,6 +86,7 @@ export default function CatArt({
           width={1000}
           height={600}
           unoptimized
+          priority={priority}
         />
 
         {mouth && (
