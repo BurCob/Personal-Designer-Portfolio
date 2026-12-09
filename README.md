@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tetiana Yashchyshyna — portfolio
 
-## Getting Started
+Personal site for independent web designer Tetiana Yashchyshyna. One page in English (`/en`) and Ukrainian (`/uk`), with a project inquiry form.
 
-First, run the development server:
+Live site: [https://personal-designer-portfolio.vercel.app](https://personal-designer-portfolio.vercel.app)
+
+## Scripts
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The root path redirects to `/en`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy these into `.env.local` for the inquiry form. `.env*` files are gitignored.
 
-## Learn More
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `GMAIL_USER` | yes, to send mail | Gmail address that sends and receives inquiries |
+| `GMAIL_APP_PASSWORD` | yes, to send mail | Google app password for that account. Not your normal Gmail password |
+| `NEXT_PUBLIC_SITE_URL` | no | Canonical origin for metadata, sitemap and JSON-LD. Defaults to `https://personal-designer-portfolio.vercel.app` |
 
-To learn more about Next.js, take a look at the following resources:
+On Vercel, set `GMAIL_USER` and `GMAIL_APP_PASSWORD` for Production and Preview. Do not commit them.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The form posts to `POST /api/send-inquiry`. It rejects broken JSON with 400, strips line breaks from the name, need and budget fields, and ignores submissions that fill the hidden `company_website` field. A best-effort limit allows 5 submissions per IP per 30 minutes. That counter lives in the memory of one server instance: on Vercel a cold start or another isolate does not share it, so it slows casual spam and does not replace a shared store or a captcha if abuse continues.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
 
-## Deploy on Vercel
+Next.js App Router, React, next-intl, and CSS. Fonts are Inter and Space Grotesk via `next/font`. Portfolio images in `public/portfolio` are WebP sources; Next.js Image serves AVIF or WebP at quality 75.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Security headers are set in `next.config.ts`. Content-Security-Policy is report-only so it does not block the page. `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and `X-Content-Type-Options` are enforced. Vercel also sends HSTS.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+No license file is in this repository yet. The owner has not chosen one. All rights stay with the author until a license is added.

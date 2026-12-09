@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { routing } from "@/i18n/routing";
+import { grotesk, inter } from "@/lib/fonts";
+import { person, siteUrl } from "@/lib/site";
 import "./../globals.css";
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
-});
-
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-});
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -33,17 +25,57 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
+  if (!hasLocale(routing.locales, locale)) {
+    return { title: "Not found" };
+  }
+
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const title = t("title");
+  const description = t("description");
+  const ogImage = "/og.png";
+
   return {
-    title:
-      locale === "uk"
-        ? "Тетяна — незалежна вебдизайнерка"
-        : "Tetiana — Independent web designer",
-    description:
-      locale === "uk"
-        ? "Продуманий дизайн сайтів та цифрових продуктів."
-        : "Thoughtful website and digital product design.",
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        en: "/en",
+        uk: "/uk",
+        "x-default": "/en",
+      },
+    },
+    openGraph: {
+      type: "website",
+      url: `/${locale}`,
+      siteName: person.name,
+      title,
+      description,
+      locale: locale === "uk" ? "uk_UA" : "en_US",
+      alternateLocale: locale === "uk" ? ["en_US"] : ["uk_UA"],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: t("ogAlt"),
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
     icons: {
-      icon: "/icons/logo.svg",
+      icon: [
+        { url: "/icons/logo.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
     },
   };
 }
@@ -58,16 +90,39 @@ export default async function RootLayout({
     notFound();
   }
 
+  const t = await getTranslations({ locale, namespace: "Meta" });
+  const skip = await getTranslations({ locale, namespace: "Header" });
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: person.name,
+    jobTitle: t("jobTitle"),
+    description: t("description"),
+    url: `${siteUrl}/${locale}`,
+    image: `${siteUrl}/og.png`,
+    email: `mailto:${person.email}`,
+    sameAs: person.sameAs,
+    knowsLanguage: ["en", "uk"],
+  };
+
   return (
     <html lang={locale} className={`${inter.variable} ${grotesk.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <NextIntlClientProvider locale={locale}>
+          <a className="skip-link" href="#content">
+            {skip("skipToContent")}
+          </a>
           <Header />
-          <main>{children}</main>
+          <main id="content">{children}</main>
           <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
   );
 }
-

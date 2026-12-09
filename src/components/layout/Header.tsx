@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Navigation from "./Navigation";
@@ -10,35 +9,74 @@ import { CatHead } from "../ui/Cat";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
+import { navItems } from "@/data/navigation";
+
+function focusable(root: ParentNode) {
+  return Array.from(
+    root.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+  ).filter((element) => element.tabIndex !== -1);
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
 
   const t = useTranslations("Header");
   const nav = useTranslations("Navigation");
-
-  const menu = [
-    { label: nav("about"), href: "#about" },
-    { label: nav("services"), href: "#services" },
-    { label: nav("works"), href: "#works" },
-    { label: nav("process"), href: "#process" },
-    { label: nav("faq"), href: "#faq" },
-    { label: nav("brief"), href: "#brief" },
-  ];
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     document.body.classList.toggle("menu-open", open);
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    if (open) {
+      const firstLink = menuRef.current?.querySelector<HTMLElement>(
+        ".mobile-menu__panel a",
+      );
+      firstLink?.focus();
+    } else if (wasOpen.current) {
+      burgerRef.current?.focus();
+    }
 
-    const onResize = () => {
-      if (window.innerWidth >= 768) setOpen(false);
+    wasOpen.current = open;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+
+      if (!open || event.key !== "Tab" || !menuRef.current) return;
+
+      const items = [
+        burgerRef.current,
+        ...focusable(menuRef.current),
+      ].filter((item): item is HTMLElement => Boolean(item));
+
+      if (!items.length) return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+
+      const inside = items.includes(active as HTMLElement);
+
+      if (event.shiftKey && (active === first || !inside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !inside)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener("keydown", onKey);
+
+    const onResize = () => {
+      if (window.innerWidth >= 1200) setOpen(false);
+    };
+
     window.addEventListener("resize", onResize);
 
     return () => {
@@ -53,12 +91,13 @@ export default function Header() {
     <>
       <header className="header">
         <button
+          ref={burgerRef}
           type="button"
           className="header__burger"
           aria-label={open ? t("closeMenu") : t("openMenu")}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen((value) => !value)}
         >
           {open ? (
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -105,37 +144,33 @@ export default function Header() {
       </header>
 
       <div
+        ref={menuRef}
         id="mobile-menu"
         className={cn("mobile-menu", open && "is-open")}
+        inert={!open}
       >
-        <div
-          className="mobile-menu__overlay"
-          onClick={() => setOpen(false)}
-        />
-
         <nav
           className="mobile-menu__panel"
           aria-label={nav("mobileLabel")}
         >
           <ul>
-            {menu.map((m) => (
-              <li key={m.href}>
-                <a
-                  href={m.href}
-                  onClick={() => setOpen(false)}
-                >
-                  {m.label}
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={() => setOpen(false)}>
+                  {nav(item.key)}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+
+        <button
+          type="button"
+          className="mobile-menu__overlay"
+          aria-label={t("closeMenu")}
+          onClick={() => setOpen(false)}
+        />
       </div>
     </>
   );
 }
-
-
-
-
-

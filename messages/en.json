@@ -3,7 +3,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "logoLabel": "Tetiana Yashchyshyna",
-    "create": "Let's create"
+    "create": "Let's create",
+    "skipToContent": "Skip to content"
   },
   "Navigation": {
     "about": "About me",
@@ -38,6 +39,8 @@
     "cardTitle": "Every detail has its place",
     "cardSubtitle": "A clear idea, beautifully made.",
     "showPhoto": "Show photo",
+    "hidePhoto": "Hide photo",
+    "photoAlt": "Portrait of Tetiana Yashchyshyna in a camel blazer",
     "title": "Hi, I'm Tetiana",
     "subtitle": "Your design partner",
     "paragraph1": "I'm an independent digital designer working at the intersection of strategy, identity, and the web. I help businesses turn their ideas into clear, functional, and visually distinctive digital experiences.",
@@ -170,23 +173,23 @@
   "beforeTag": "Before / Busy & unfocused",
   "afterTag": "After / Clean & considered",
   "worksAlt": [
-    "Africa — travel landing page",
-    "Game promotion — landing page",
-    "Landing page with illustration",
-    "Service page with a form",
-    "Landing page with a form",
-    "Mobile app screen",
-    "Mobile app screen",
-    "Mobile app screen"
+    "Africa travel landing page for Kenya and Tanzania",
+    "Match Triple 3D game landing page with floating objects",
+    "Tabletochki illustrated 404 page with a tablet character",
+    "Tabletochki monthly donation checkout form",
+    "Tabletochki donation history and monthly gift dashboard",
+    "Finance app startup overview dashboard",
+    "Finance app weekly statistics with pie charts",
+    "Audiobook player for a Ukrainian novel"
   ],
   "mobileWorksAlt": {
-  "5": ["Mobile app screen"],
-  "6": ["Mobile app screen"],
-  "7": [
-    "Mobile app screen",
-    "Mobile app screen"
-  ]
-},
+    "5": ["Finance app account balance and transaction list"],
+    "6": ["Finance app confirmation that the transaction was saved"],
+    "7": [
+      "Reading app tutorial for swiping to the next page",
+      "Reading app page with text and a heron illustration"
+    ]
+  },
   "case": {
     "title": "More than just a sports bar",
     "text": "A fresh digital look for YOURS Sports Bar. The redesign brings the energy of live sports, great company and unforgettable game nights into a bold, modern web experience.",
@@ -263,12 +266,29 @@
   "serverErrorFallback": "Failed to send inquiry.",
   "formNote": "Required fields use *.\n\nYour data is used only to respond to your request."
 },
-"mobileWorksAlt": {
-  "5": ["Mobile app screen"],
-  "6": ["Mobile app screen"],
-  "7": ["Mobile app screen", "Mobile app screen"]
+"Language": {
+  "label": "Language",
+  "uk": "Ukrainian",
+  "en": "English",
+  "ukShort": "Укр",
+  "enShort": "En"
+},
+"Slideshow": {
+  "label": "Selected design projects",
+  "prev": "Previous project",
+  "next": "Next project"
+},
+"NotFound": {
+  "title": "Page not found",
+  "text": "This page does not exist or has moved.",
+  "home": "Back to the homepage"
+},
+"Meta": {
+  "title": "Tetiana — Independent web designer",
+  "description": "Independent web designer Tetiana Yashchyshyna. Thoughtful websites, landing pages and digital products — from the first conversation to a developer-ready handover.",
+  "jobTitle": "Independent web designer",
+  "ogAlt": "Tetiana Yashchyshyna, independent web designer"
 }
-
 }
 
 

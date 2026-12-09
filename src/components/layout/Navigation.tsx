@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { navItems } from "@/data/navigation";
 
 export default function Navigation({
   onNavigate,
@@ -6,18 +7,8 @@ export default function Navigation({
   onNavigate?: () => void;
 }) {
   const t = useTranslations("Navigation");
-
-const left = [
-  { label: t("about"), href: "#about" },
-  { label: t("services"), href: "#services" },
-  { label: t("works"), href: "#works" },
-];
-
-const right = [
-  { label: t("process"), href: "#process" },
-  { label: t("faq"), href: "#faq" },
-  { label: t("brief"), href: "#brief" },
-];
+  const left = navItems.filter((item) => item.side === "left");
+  const right = navItems.filter((item) => item.side === "right");
 
   return (
     <nav id="site-navigation" className="nav" aria-label={t("label")}>
@@ -25,7 +16,7 @@ const right = [
         {left.map((item) => (
           <li key={item.href}>
             <a href={item.href} onClick={onNavigate}>
-              {item.label}
+              {t(item.key)}
             </a>
           </li>
         ))}
@@ -37,7 +28,7 @@ const right = [
         {right.map((item) => (
           <li key={item.href}>
             <a href={item.href} onClick={onNavigate}>
-              {item.label}
+              {t(item.key)}
             </a>
           </li>
         ))}
@@ -45,4 +36,3 @@ const right = [
     </nav>
   );
 }
-

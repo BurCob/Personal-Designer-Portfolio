@@ -263,6 +263,8 @@
 .mobile-menu__overlay {
   position: absolute;
   inset: 0;
+  border: 0;
+  padding: 0;
   background: rgba(16, 17, 16, .55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -270,6 +272,7 @@
 
 .mobile-menu__panel {
   position: relative;
+  z-index: 1;
   width: 50%;
   min-width: 200px;
   height: 100%;

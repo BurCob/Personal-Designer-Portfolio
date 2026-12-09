@@ -1,16 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import SectionLabel from "../ui/SectionLabel";
 import Icon from "../ui/icon/Icon";
-
-const socials = [
-  { name: "Behance", icon: "behance", href: "https://www.behance.net/TetianaYashchyna" },
-  { name: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/tetiana-yashchyshyna-299292380/uk" },
-  { name: "Gmail", icon: "google", href: "mailto:tetianayashchyshyna94@gmail.com" },
-  { name: "Telegram", icon: "telegram", href: "https://t.me/y_taniart" },
-];
+import { socials } from "@/lib/site";
 
 type FieldName = "name" | "email" | "need" | "budget" | "message";
 type Values = Record<FieldName, string>;
@@ -26,6 +20,7 @@ const initialValues: Values = {
 
 export default function Contact() {
   const t = useTranslations("Contact");
+  const locale = useLocale();
 
   const [values, setValues] = useState<Values>(initialValues);
   const [errors, setErrors] = useState<Errors>({});
@@ -34,6 +29,7 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [serverError, setServerError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
 
   const hints: Record<FieldName, string> = {
     name: t("hints.name"),
@@ -155,16 +151,29 @@ export default function Contact() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Accept-Language": locale,
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          locale,
+          company_website: honeypot,
+        }),
       });
 
+      const data = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+
       if (!response.ok) {
-        throw new Error(t("serverErrorFallback"));
+        setServerError(
+          typeof data?.error === "string" ? data.error : t("serverError"),
+        );
+        return;
       }
 
       setSent(true);
       setValues(initialValues);
+      setHoneypot("");
       setErrors({});
       setTouched({});
     } catch {
@@ -211,6 +220,20 @@ export default function Contact() {
 
       <form className="form" onSubmit={onSubmit} noValidate>
         <h3>{t("formTitle")}</h3>
+
+        <div className="form__honey" aria-hidden="true">
+          <label>
+            Company website
+            <input
+              type="text"
+              name="company_website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(event) => setHoneypot(event.target.value)}
+            />
+          </label>
+        </div>
 
         <div className="form__row">
           <label className={fieldClass("name")}>

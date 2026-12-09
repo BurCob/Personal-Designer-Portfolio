@@ -52,11 +52,17 @@
 
 .faq-item:hover .faq-item__head,
 .faq-item.is-open .faq-item__head {
-  color: var(--leaf);
+  color: var(--leaf-dark);
 }
 
 .faq-item.is-open .faq-item__body {
-  max-height: 240px;
+  max-height: 32rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__body {
+    transition: none;
+  }
 }
 
 @media (min-width: 768px) {
