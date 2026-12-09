@@ -10,6 +10,12 @@ import {
 import { rateLimit } from "@/lib/rate-limit";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DEFAULT_INQUIRY_TO = "admin@burcob.online";
+
+function inquiryRecipient() {
+  const configured = process.env.INQUIRY_TO_EMAIL?.trim();
+  return configured || DEFAULT_INQUIRY_TO;
+}
 
 function errorResponse(
   locale: InquiryLocale,
@@ -108,6 +114,13 @@ export async function POST(request: Request) {
     return errorResponse(locale, "unavailable", 500);
   }
 
+  const recipient = inquiryRecipient();
+
+  if (!EMAIL_PATTERN.test(recipient)) {
+    console.error("Inquiry email error: INQUIRY_TO_EMAIL is not a valid address.");
+    return errorResponse(locale, "unavailable", 500);
+  }
+
   try {
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -119,7 +132,7 @@ export async function POST(request: Request) {
 
     await transporter.sendMail({
       from: process.env.GMAIL_USER,
-      to: process.env.GMAIL_USER,
+      to: recipient,
       replyTo: email,
       subject: `New project inquiry from ${name}`,
       text: `
