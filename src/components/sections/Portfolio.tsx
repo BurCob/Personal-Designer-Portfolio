@@ -1,8 +1,10 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import SectionLabel from "../ui/SectionLabel";
 import CatArt, { CAT_FACE } from "../ui/Cat";
-import Slideshow from "../ui/Slideshow";
+
+const Slideshow = dynamic(() => import("../ui/Slideshow"));
 import { works, caseStudy } from "@/data/projects";
 import Reveal from "../ui/Reveal";
 
@@ -87,7 +89,7 @@ const localizedWorks = works.map((slide, index) => ({
                 alt={s.alt}
                 fill
                 sizes="(min-width: 1440px) 632px, 100vw"
-                quality={90}
+                quality={75}
               />
             </div>
           ))}

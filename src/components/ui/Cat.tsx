@@ -143,56 +143,6 @@ export default function CatArt({
   );
 }
 
-export function CatDrawn({
-  className,
-  dollars,
-}: {
-  className?: string;
-  dollars?: boolean;
-}) {
-  return (
-    <svg
-      className={`cat ${className ?? ""}`}
-      viewBox="0 0 250 300"
-      aria-hidden="true"
-    >
-      <path
-        fill="var(--cat-body)"
-        d="M62 62 L66 30 L92 48 Q120 40 148 48 L174 30 L178 62 Q184 90 172 112
-           Q178 118 180 150 Q178 215 200 240 Q222 250 226 270 Q232 296 210 296
-           L52 296 Q40 296 40 285 L52 230 Q40 150 70 110 Q56 90 62 62 Z"
-      />
-
-      <Eye cx={96} cy={78} rx={11} ry={8} />
-      <Eye cx={144} cy={78} rx={11} ry={8} />
-
-      <polygon
-        points="114,92 126,92 120,99"
-        fill="var(--lime)"
-      />
-
-      <path
-        d="M120 99 Q112 108 102 104 M120 99 Q128 108 138 104"
-        stroke="var(--olive)"
-        strokeWidth="1"
-        fill="none"
-      />
-
-      {dollars && (
-        <g
-          fill="var(--olive)"
-          fontFamily="var(--ff-head)"
-          fontWeight="700"
-          fontSize="26"
-        >
-          <text x="0" y="200">+$</text>
-          <text x="192" y="112">+$</text>
-        </g>
-      )}
-    </svg>
-  );
-}
-
 export function CatHead({
   className,
 }: {

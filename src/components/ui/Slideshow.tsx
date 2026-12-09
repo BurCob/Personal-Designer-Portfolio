@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -52,7 +53,7 @@ function GroupView({ group }: { group: SlideGroup }) {
                 ? `(max-width: 767px) ${Math.round(100 / group.length)}vw, ${Math.round(1312 / group.length)}px`
                 : "(max-width: 767px) 100vw, 1312px"
             }
-            quality={90}
+            quality={75}
           />
         </div>
       ))}
@@ -85,6 +86,7 @@ export default function Slideshow({
   controls?: boolean;
 }) {
 
+  const t = useTranslations("Slideshow");
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -141,7 +143,7 @@ export default function Slideshow({
       <div
         className="slideshow"
         style={{ aspectRatio: activeIsMulti && isMobile ? "4 / 3" : ratio }}
-        aria-label="Selected design projects"
+        aria-label={t("label")}
       >
         {mounted ? (
         <Swiper
@@ -187,7 +189,7 @@ export default function Slideshow({
           <button
             type="button"
             className="slideshow__arrow"
-            aria-label="Previous project"
+            aria-label={t("prev")}
             onClick={() => swiperRef.current?.slidePrev()}
           >
             <Arrow dir="prev" />
@@ -195,7 +197,7 @@ export default function Slideshow({
           <button
             type="button"
             className="slideshow__arrow"
-            aria-label="Next project"
+            aria-label={t("next")}
             onClick={() => swiperRef.current?.slideNext()}
           >
             <Arrow dir="next" />

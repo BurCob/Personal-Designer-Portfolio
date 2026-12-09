@@ -52,6 +52,7 @@
 }
 
 .form {
+  position: relative;
   background: var(--ink);
   color: var(--offwhite);
   padding: 36px clamp(24px, 9vw, 36px);
@@ -97,7 +98,7 @@
 
 .form input::placeholder,
 .form textarea::placeholder {
-  color: var(--stone);
+  color: var(--hint);
 }
 
 .form input:hover,
@@ -117,7 +118,7 @@
 
 .form__hint {
   font-size: 10px;
-  color: var(--stone);
+  color: var(--hint);
 }
 
 .is-error .form__hint {
@@ -270,7 +271,7 @@
   font-size: 10px;
   line-height: 1.4;
   margin-top: 2px;
-  color: var(--stone);
+  color: var(--hint);
 }
 
 .form .form__error {
@@ -287,5 +288,4 @@
 
 .form .form__server-error {
   color: var(--error);
-  opacity: 1;
 }

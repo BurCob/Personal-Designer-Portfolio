@@ -45,7 +45,7 @@
   margin-right: 8px;
 }
 
-.about__card h3 {
+.about__card-title {
   font-family: var(--ff-head);
   font-size: 36px;
   font-weight: 700;
@@ -211,7 +211,7 @@
     padding: 36px 32px 48px;
   }
 
-  .about__card h3 {
+  .about__card-title {
     font-size: 48px;
   }
 
@@ -242,7 +242,7 @@
     margin-bottom: 28px;
   }
 
-  .about__card h3 {
+  .about__card-title {
     font-size: 72px;
     max-width: 520px;
     white-space: normal;
@@ -314,7 +314,7 @@
     margin-bottom: 32px;
   }
 
-  .about__card h3 {
+  .about__card-title {
     font-size: clamp(32px, 12cqi, 48px);
     font-weight: 700;
     line-height: 1.02;

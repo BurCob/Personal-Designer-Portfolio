@@ -24,7 +24,7 @@ export default function About() {
               <span>{t("chips.detail")}</span>
             </p>
 
-            <h3>{t("cardTitle")}</h3>
+            <p className="about__card-title">{t("cardTitle")}</p>
 
             <p className="about__card-sub">
               {t("cardSubtitle")}
@@ -39,7 +39,7 @@ export default function About() {
             )}
             onClick={() => setRevealed((v) => !v)}
             aria-pressed={revealed}
-            aria-label={t("showPhoto")}
+            aria-label={revealed ? t("hidePhoto") : t("showPhoto")}
           >
             <Image
               className="about__figure-q"
@@ -61,11 +61,11 @@ export default function About() {
 
             <Image
               className="about__figure-photo"
-              src="/about/photo.png"
-              alt="Tetiana"
-              width={440}
-              height={580}
-              unoptimized
+              src="/about/photo.webp"
+              alt={t("photoAlt")}
+              width={984}
+              height={1436}
+              quality={75}
             />
           </button>
         </Reveal>
