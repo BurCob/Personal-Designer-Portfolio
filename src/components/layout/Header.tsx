@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import Image from "next/image";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
 import { navItems } from "@/data/navigation";
+import { lockPageScroll, unlockPageScroll } from "@/lib/scroll-lock";
 
 function focusable(root: ParentNode) {
   return Array.from(
@@ -22,29 +23,82 @@ export default function Header() {
   const burgerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
+  const pendingScroll = useRef<string | null>(null);
+  const touchY = useRef(0);
 
   const t = useTranslations("Header");
   const nav = useTranslations("Navigation");
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      lockPageScroll();
+    } else {
+      unlockPageScroll();
+      const target = pendingScroll.current;
+      pendingScroll.current = null;
+      if (target) {
+        requestAnimationFrame(() => {
+          document.getElementById(target)?.scrollIntoView();
+        });
+      }
+    }
+
     document.body.classList.toggle("menu-open", open);
 
     if (open) {
       const firstLink = menuRef.current?.querySelector<HTMLElement>(
         ".mobile-menu__panel a",
       );
-      firstLink?.focus();
+      firstLink?.focus({ preventScroll: true });
     } else if (wasOpen.current) {
-      burgerRef.current?.focus();
+      burgerRef.current?.focus({ preventScroll: true });
     }
 
     wasOpen.current = open;
+
+    const panelOf = (target: EventTarget | null) => {
+      if (!(target instanceof Node)) return null;
+      const panel = menuRef.current?.querySelector(".mobile-menu__panel");
+      if (!(panel instanceof HTMLElement) || !panel.contains(target)) return null;
+      return panel;
+    };
+
+    const panelCanScroll = (panel: HTMLElement, delta: number) => {
+      if (panel.scrollHeight <= panel.clientHeight + 1) return false;
+      if (delta < 0 && panel.scrollTop <= 0) return false;
+      if (
+        delta > 0 &&
+        panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1
+      ) {
+        return false;
+      }
+      return true;
+    };
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         return;
+      }
+
+      if (
+        open &&
+        (event.key === " " ||
+          event.key === "PageDown" ||
+          event.key === "PageUp" ||
+          event.key === "ArrowDown" ||
+          event.key === "ArrowUp" ||
+          event.key === "Home" ||
+          event.key === "End")
+      ) {
+        const delta =
+          event.key === "ArrowUp" || event.key === "PageUp" || event.key === "Home"
+            ? -1
+            : 1;
+        const panel = panelOf(event.target);
+        if (!(panel && panelCanScroll(panel, delta))) {
+          event.preventDefault();
+        }
       }
 
       if (!open || event.key !== "Tab" || !menuRef.current) return;
@@ -71,7 +125,33 @@ export default function Header() {
       }
     };
 
+    const onWheel = (event: WheelEvent) => {
+      if (!open) return;
+      const panel = panelOf(event.target);
+      if (panel && panelCanScroll(panel, event.deltaY)) return;
+      event.preventDefault();
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      touchY.current = event.touches[0]?.clientY ?? 0;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (!open) return;
+      const nextY = event.touches[0]?.clientY ?? touchY.current;
+      const delta = touchY.current - nextY;
+      touchY.current = nextY;
+      const panel = panelOf(event.target);
+      if (panel && panelCanScroll(panel, delta)) return;
+      event.preventDefault();
+    };
+
     window.addEventListener("keydown", onKey);
+    if (open) {
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+    }
 
     const onResize = () => {
       if (window.innerWidth >= 1200) setOpen(false);
@@ -80,9 +160,12 @@ export default function Header() {
     window.addEventListener("resize", onResize);
 
     return () => {
-      document.body.style.overflow = "";
+      unlockPageScroll();
       document.body.classList.remove("menu-open");
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("resize", onResize);
     };
   }, [open]);
@@ -156,7 +239,16 @@ export default function Header() {
           <ul>
             {navItems.map((item) => (
               <li key={item.href}>
-                <a href={item.href} onClick={() => setOpen(false)}>
+                <a
+                  href={item.href}
+                  onClick={(event) => {
+                    if (item.href.startsWith("#")) {
+                      event.preventDefault();
+                      pendingScroll.current = item.href.slice(1);
+                    }
+                    setOpen(false);
+                  }}
+                >
                   {nav(item.key)}
                 </a>
               </li>
