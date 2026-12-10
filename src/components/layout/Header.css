@@ -250,6 +250,7 @@
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+  overscroll-behavior: none;
   transition: opacity .25s ease, visibility .25s ease;
 }
 
@@ -265,6 +266,8 @@
   inset: 0;
   border: 0;
   padding: 0;
+  touch-action: none;
+  overscroll-behavior: none;
   background: rgba(16, 17, 16, .55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -276,7 +279,12 @@
   width: 50%;
   min-width: 200px;
   height: 100%;
+  max-height: 100%;
   padding: 40px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   background: var(--charcoal);
 }
 

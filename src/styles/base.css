@@ -6,6 +6,11 @@
   padding: 0;
 }
 
+html.menu-open,
+html.menu-open body {
+  overscroll-behavior: none;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
