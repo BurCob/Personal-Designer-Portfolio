@@ -23,14 +23,18 @@ Copy these into `.env.local` for the inquiry form. `.env*` files are gitignored.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `GMAIL_USER` | yes, to send mail | Gmail address used as the SMTP sender. It is not the inbox that receives inquiries |
-| `GMAIL_APP_PASSWORD` | yes, to send mail | Google app password for that account. Not your normal Gmail password |
+| `SMTP_HOST` | no | SMTP server. Defaults to `smtp.zoho.eu` (Zoho EU). Other regions use a different host, for example `smtp.zoho.com` |
+| `SMTP_PORT` | no | `465` (implicit TLS, the default) or `587` (STARTTLS) |
+| `SMTP_USER` | yes, to send mail | Zoho mailbox login, for example `admin@burcob.online`. This address is also the From address |
+| `SMTP_PASSWORD` | yes, to send mail | Zoho app-specific password, not the normal mailbox password |
 | `INQUIRY_TO_EMAIL` | no | Inbox that receives inquiries. Defaults to `admin@burcob.online` |
 | `NEXT_PUBLIC_SITE_URL` | no | Canonical origin for metadata, sitemap and JSON-LD. Defaults to `https://personal-designer-portfolio.vercel.app` |
 
-On Vercel, set `GMAIL_USER` and `GMAIL_APP_PASSWORD` for Production and Preview. Set `INQUIRY_TO_EMAIL` only if the recipient should not be `admin@burcob.online`. Do not commit them.
+Copy `.env.example` to `.env.local`. On Vercel, set `SMTP_USER` and `SMTP_PASSWORD` for Production and Preview. Set `SMTP_HOST` only if the mailbox is not on Zoho EU. Do not commit secrets.
 
-Mail is sent through Gmail SMTP. The visitor's address is `Reply-To`, so a reply from the admin mailbox goes back to them. Gmail may show the authenticated `GMAIL_USER` as the From address.
+Create the app password in Zoho Mail: My Account → Security → App Passwords. EU accounts send through `smtp.zoho.eu`.
+
+Mail is sent with Nodemailer. `From` is `SMTP_USER` with the display name “Portfolio form” (Zoho rejects a different From address). The visitor’s address is `Reply-To`, so a reply from the admin mailbox goes back to them.
 
 The form posts to `POST /api/send-inquiry`. It rejects broken JSON with 400, strips line breaks from the name, need and budget fields, and ignores submissions that fill the hidden `company_website` field. A best-effort limit allows 5 submissions per IP per 30 minutes. That counter lives in the memory of one server instance: on Vercel a cold start or another isolate does not share it, so it slows casual spam and does not replace a shared store or a captcha if abuse continues.
 
