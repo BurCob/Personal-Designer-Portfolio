@@ -49,6 +49,27 @@
   text-align: right;
 }
 
+.footer__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.footer__credit {
+  font-size: 11px;
+  text-transform: none;
+}
+
+.footer__credit a {
+  text-transform: none;
+}
+
+.footer__credit a:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
 .footer a:hover {
   color: var(--lime);
 }

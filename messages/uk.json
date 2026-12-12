@@ -27,7 +27,8 @@
     "portfolio": "Переглянути портфоліо"
   },
   "Footer": {
-    "copyright": "© 2026 — СТВОРЕНО З ЦІКАВІСТЮ."
+    "copyright": "© 2026 — СТВОРЕНО З ЦІКАВІСТЮ.",
+    "poweredBy": "Зроблено в <brand>burcob</brand>"
   },
   "About": {
     "sectionLabel": "01 / Про мене",

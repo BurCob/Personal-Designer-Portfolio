@@ -26,7 +26,22 @@ export default function Footer() {
           ))}
         </ul>
 
-        <p>{footer("copyright")}</p>
+        <div className="footer__meta">
+          <p>{footer("copyright")}</p>
+          <p className="footer__credit">
+            {footer.rich("poweredBy", {
+              brand: (chunks) => (
+                <a
+                  href="https://burcob.online"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+        </div>
       </div>
     </footer>
   );

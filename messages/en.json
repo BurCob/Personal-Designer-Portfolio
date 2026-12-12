@@ -27,7 +27,8 @@
     "portfolio": "View portfolio"
   },
   "Footer": {
-    "copyright": "© 2026 — DESIGNED WITH CURIOSITY."
+    "copyright": "© 2026 — DESIGNED WITH CURIOSITY.",
+    "poweredBy": "Powered by <brand>burcob</brand>"
   },
   "About": {
     "sectionLabel": "01 / A little about me",
