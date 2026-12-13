@@ -12,10 +12,10 @@ html.menu-open body {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: var(--header-h);
   max-width: 100%;
-    overflow-x: clip;
+  overflow-x: clip;
 }
 
 body {
@@ -118,6 +118,7 @@ main {
 
 .not-found--global {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .not-found__code {

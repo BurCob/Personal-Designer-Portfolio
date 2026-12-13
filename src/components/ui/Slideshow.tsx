@@ -7,10 +7,21 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
+import "swiper/css/a11y";
+import "./Slideshow.css";
 import { cn } from "@/lib/utils";
 import type { Slide } from "@/data/projects";
 
 type SlideGroup = Slide[];
+
+function subscribeReduce(callback: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+const getReduce = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function groupSlides(slides: Slide[]): SlideGroup[] {
   return slides.map((slide) =>
@@ -72,6 +83,28 @@ function Arrow({ dir }: { dir: "prev" | "next" }) {
   );
 }
 
+function PlayPauseIcon({ playing }: { playing: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {playing ? (
+        <path
+          d="M3 2h4v12H3zM9 2h4v12H9z"
+          fill="currentColor"
+        />
+      ) : (
+        <path
+          d="M4 2l10 6-10 6z"
+          fill="currentColor"
+        />
+      )}
+    </svg>
+  );
+}
+
 export default function Slideshow({
   slides,
   ratio = "16 / 9",
@@ -92,14 +125,19 @@ export default function Slideshow({
     () => true,
     () => false
   );
+  const reduce = useSyncExternalStore(subscribeReduce, getReduce, () => false);
   const [active, setActive] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const swiperRef = useRef<SwiperType | null>(null);
-  const inViewRef = useRef(false);
-  const reduceRef = useRef(false);
 
   const groups = useMemo(() => groupSlides(slides), [slides]);
+
+  const playing =
+    groups.length > 1 && inView && !userPaused && !focused && !reduce;
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");
@@ -111,35 +149,41 @@ export default function Slideshow({
   }, []);
 
 
-  useEffect(() => {
-    const element = wrapRef.current;
-    if (!element) return;
+useEffect(() => {
+  const element = wrapRef.current;
+  if (!element) return;
 
-    reduceRef.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const observer = new IntersectionObserver(
+    ([entry]) => setInView(entry.isIntersecting),
+    { threshold: 0.4 }
+  );
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        inViewRef.current = entry.isIntersecting;
-        const autoplay = swiperRef.current?.autoplay;
-        if (!autoplay) return;
-        if (entry.isIntersecting && !reduceRef.current) autoplay.start();
-        else autoplay.stop();
-      },
-      { threshold: 0.4 }
-    );
+  observer.observe(element);
+  return () => observer.disconnect();
+}, []);
 
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+useEffect(() => {
+  const autoplay = swiperRef.current?.autoplay;
+  if (!autoplay) return;
+
+  if (playing) autoplay.start();
+  else autoplay.stop();
+}, [playing, mounted]);
 
   const activeGroup = groups[active] ?? groups[0] ?? [];
   const activeIsMulti = activeGroup.length >= 2;
   const showControls = controls && groups.length > 1;
 
   return (
-    <div ref={wrapRef} className={cn("slideshow-wrap", className)}>
+    <div
+      ref={wrapRef}
+      className={cn("slideshow-wrap", className)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}>
       <div
         className="slideshow"
         style={{ aspectRatio: activeIsMulti && isMobile ? "4 / 3" : ratio }}
@@ -150,7 +194,7 @@ export default function Slideshow({
           className="slideshow__swiper"
           modules={[A11y, Autoplay, Keyboard]}
           slidesPerView={1}
-          speed={350}
+          speed={reduce ? 0 : 350}
           rewind
           grabCursor
           keyboard={{ enabled: true }}
@@ -163,11 +207,10 @@ export default function Slideshow({
                 }
               : false
           }
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-            if (inViewRef.current && !reduceRef.current) swiper.autoplay?.start();
-            else swiper.autoplay?.stop();
-          }}
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+              swiper.autoplay?.stop();
+            }}
           onSlideChange={(swiper) => setActive(swiper.realIndex)}
         >
           {groups.map((group) => (
@@ -203,6 +246,16 @@ export default function Slideshow({
             <Arrow dir="next" />
           </button>
         </div>
+      )}
+      {showControls && !reduce && (
+        <button type="button"
+          className="slideshow__toggle"
+          aria-label={userPaused ? t("play") : t("pause")}
+          aria-pressed={userPaused}
+          onClick={() => setUserPaused((value) => !value)}
+        >
+          <PlayPauseIcon playing={!userPaused} />
+        </button>
       )}
     </div>
   );

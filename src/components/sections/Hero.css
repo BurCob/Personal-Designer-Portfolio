@@ -131,6 +131,10 @@
 }
 
 @media (max-width: 767px) {
+  .hero {
+    padding-top: 72px;
+  }
+
   .hero__tags li:first-child {
     font-size: 10px;
   }

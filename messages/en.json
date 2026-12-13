@@ -276,7 +276,9 @@
 "Slideshow": {
   "label": "Selected design projects",
   "prev": "Previous project",
-  "next": "Next project"
+  "next": "Next project",
+  "pause": "Pause slideshow",
+  "play": "Play slideshow"
 },
 "NotFound": {
   "title": "Page not found",

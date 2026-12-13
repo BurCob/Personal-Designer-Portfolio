@@ -16,7 +16,7 @@
 @import "../components/ui/FAQItem.css";
 @import "../components/sections/Contact.css";
 @import "../components/layout/Footer.css";
-@import "../components/ui/Slideshow.css";
+/* @import "../components/ui/Slideshow.css"; */
 @import "../components/sections/Portfolio.css";
 
 .form input:focus-visible,

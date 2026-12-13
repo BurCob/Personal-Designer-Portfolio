@@ -113,6 +113,7 @@ export default function Hero() {
 
           fitAccent();
 
+          let heroTrigger: ScrollTrigger | undefined;
           if (!reducedMotion) {
             const timeline = gsap.timeline({
               defaults: {
@@ -131,7 +132,7 @@ export default function Hero() {
                 invalidateOnRefresh: true,
               },
             });
-
+            heroTrigger = timeline.scrollTrigger;
             timeline.fromTo(
               back,
               {
@@ -169,7 +170,7 @@ export default function Hero() {
             lastWidth = hero.clientWidth;
 
             fitAccent();
-            ScrollTrigger.refresh();
+            heroTrigger?.refresh();
           });
 
           observer.observe(hero);
@@ -179,7 +180,7 @@ export default function Hero() {
             if (!active) return;
 
             fitAccent();
-            ScrollTrigger.refresh();
+            heroTrigger?.refresh();
           });
 
           return () => {

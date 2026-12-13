@@ -120,3 +120,19 @@
         display: none;
     }
 }
+@media (min-width: 1200px) {
+    .header #site-navigation>ul {
+        gap: clamp(10px, calc(1.667vw - 10px), 24px);
+        width: max-content;
+    }
+
+    .header #site-navigation>ul:first-of-type {
+        left: auto;
+        right: calc(50% + var(--header-cat-w) / 2 + 12px);
+    }
+
+    .header #site-navigation>ul:last-of-type {
+        left: calc(50% + var(--header-cat-w) / 2 + 12px);
+        right: auto;
+    }
+}
