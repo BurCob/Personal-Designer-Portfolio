@@ -130,3 +130,49 @@
     filter: drop-shadow(3px 4px 4px rgb(0 0 0 / 40%));
   }
 }
+.slideshow__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  appearance: none;
+  background: var(--lime);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.slideshow__toggle svg {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.slideshow__toggle:hover {
+  background: var(--leaf);
+}
+
+.slideshow__toggle:focus-visible {
+  outline: 2px solid var(--offwhite);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .slideshow__toggle {
+    right: 16px;
+    bottom: 16px;
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -20,6 +20,7 @@ function focusable(root: ParentNode) {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
@@ -28,6 +29,36 @@ export default function Header() {
 
   const t = useTranslations("Header");
   const nav = useTranslations("Navigation");
+
+  useEffect(() => {
+  const onScroll = () => setScrolled(window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  
+  useEffect(() => {
+  if (!open) return;
+
+  const elements = document.querySelectorAll<HTMLElement>(
+    ".skip-link, .header__logo, .header__cta, .header__lang, #site-navigation, main, .footer"
+  );
+
+  const previous = Array.from(elements, (element) => ({
+    element,
+    inert: element.inert,
+  }));
+
+  elements.forEach((element) => {
+    element.inert = true;
+  });
+
+  return () => {
+    previous.forEach(({ element, inert }) => {
+      element.inert = inert;
+    });
+  };
+}, [open]);
 
   useEffect(() => {
     if (open) {
@@ -76,6 +107,13 @@ export default function Header() {
     };
 
     const onKey = (event: KeyboardEvent) => {
+      if (
+        open &&
+        event.key === " " &&
+        event.target instanceof HTMLButtonElement
+      ) {
+        return;
+      }
       if (event.key === "Escape") {
         setOpen(false);
         return;
@@ -172,7 +210,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="header">
+      <header className={cn("header", scrolled && "is-scrolled")}>
         <button
           ref={burgerRef}
           type="button"
