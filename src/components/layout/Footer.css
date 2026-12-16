@@ -94,3 +94,28 @@
   max-width: var(--site-max-width, 1920px);
   margin-inline: auto;
 }
+
+.footer__body .footer__powered {
+  margin: -8px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0.7;
+}
+
+.footer__powered a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer__powered a:hover,
+.footer__powered a:focus-visible {
+  color: var(--lime);
+  opacity: 1;
+}
+
+@media (min-width: 1200px) {
+  .footer__body .footer__powered {
+    font-size: 12px;
+  }
+}
