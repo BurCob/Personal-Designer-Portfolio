@@ -11,10 +11,22 @@ import { rateLimit } from "@/lib/rate-limit";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEFAULT_INQUIRY_TO = "admin@burcob.online";
+const DEFAULT_SMTP_HOST = "smtp.zoho.eu";
+const DEFAULT_SMTP_PORT = 465;
 
 function inquiryRecipient() {
   const configured = process.env.INQUIRY_TO_EMAIL?.trim();
   return configured || DEFAULT_INQUIRY_TO;
+}
+
+function smtpSettings() {
+  const host = process.env.SMTP_HOST?.trim() || DEFAULT_SMTP_HOST;
+  const rawPort = process.env.SMTP_PORT?.trim();
+  const port = rawPort ? Number(rawPort) : DEFAULT_SMTP_PORT;
+  const user = process.env.SMTP_USER?.trim() || "";
+  const pass = process.env.SMTP_PASSWORD || "";
+
+  return { host, port, user, pass };
 }
 
 function errorResponse(
@@ -109,29 +121,41 @@ export async function POST(request: Request) {
     return errorResponse(locale, "invalidForm", 400);
   }
 
-  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-    console.error("Inquiry email error: Gmail environment variables are missing.");
+  const smtp = smtpSettings();
+
+  if (!smtp.user || !smtp.pass || !Number.isInteger(smtp.port)) {
+    console.error(
+      "Inquiry email error: SMTP_USER, SMTP_PASSWORD, or SMTP_PORT is missing or invalid.",
+    );
     return errorResponse(locale, "unavailable", 500);
   }
 
   const recipient = inquiryRecipient();
 
-  if (!EMAIL_PATTERN.test(recipient)) {
-    console.error("Inquiry email error: INQUIRY_TO_EMAIL is not a valid address.");
+  if (!EMAIL_PATTERN.test(recipient) || !EMAIL_PATTERN.test(smtp.user)) {
+    console.error(
+      "Inquiry email error: INQUIRY_TO_EMAIL or SMTP_USER is not a valid address.",
+    );
     return errorResponse(locale, "unavailable", 500);
   }
 
   try {
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.port === 465,
+      requireTLS: smtp.port === 587,
       auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
+        user: smtp.user,
+        pass: smtp.pass,
       },
     });
 
     await transporter.sendMail({
-      from: process.env.GMAIL_USER,
+      from: {
+        name: "Portfolio form",
+        address: smtp.user,
+      },
       to: recipient,
       replyTo: email,
       subject: `New project inquiry from ${name}`,
