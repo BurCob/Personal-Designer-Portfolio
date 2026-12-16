@@ -27,6 +27,13 @@ export default function Footer() {
         </ul>
 
         <p>{footer("copyright")}</p>
+
+        <p className="footer__powered">
+          powered by:{" "}
+          <a href="https://www.burcob.online" target="_blank" rel="noopener">
+            burcob
+          </a>
+        </p>
       </div>
     </footer>
   );
