@@ -27,8 +27,7 @@
     "portfolio": "View portfolio"
   },
   "Footer": {
-    "copyright": "© 2026 — DESIGNED WITH CURIOSITY.",
-    "poweredBy": "Powered by <brand>burcob</brand>"
+    "copyright": "© 2026 — DESIGNED WITH CURIOSITY."
   },
   "About": {
     "sectionLabel": "01 / A little about me",
@@ -277,7 +276,9 @@
 "Slideshow": {
   "label": "Selected design projects",
   "prev": "Previous project",
-  "next": "Next project"
+  "next": "Next project",
+  "pause": "Pause slideshow",
+  "play": "Play slideshow"
 },
 "NotFound": {
   "title": "Page not found",
