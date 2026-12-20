@@ -58,10 +58,6 @@
   margin-top: 16px;
 }
 
-.about__br {
-  display: none;
-}
-
 .about__figure {
   position: absolute;
   right: 0;
@@ -150,26 +146,39 @@
   .about {
     padding-inline: 16px;
     padding-bottom: 64px;
+    overflow-x: clip;
+  }
+
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
   }
 
   .about__card-wrap {
     container-type: inline-size;
-    padding-bottom: max(calc(var(--pad-y) * .8), 72px);
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 20px;
   }
 
   .about__card {
-    padding-inline: clamp(12px, 6cqi, 24px);
-    padding-bottom: 40px;
+    width: 100%;
+    min-height: 290px;
+    padding: 40px 28px;
+    transform: rotate(-1deg);
   }
 
   .about__chips {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: clamp(3px, 1cqi, 6px);
-    font-size: clamp(7px, 3cqi, 11px);
+    gap: 4px;
+    font-size: clamp(8px, 2.9cqi, 11px);
     line-height: 1.4;
     letter-spacing: -.025em;
     white-space: nowrap;
+    margin-bottom: 32px;
   }
 
   .about__chips span {
@@ -187,17 +196,43 @@
     content: none;
   }
 
-  .about__figure {
-    right: -8px;
-    bottom: -12px;
-    width: 29%;
-    max-width: 145px;
+  .about__card-title {
+    font-size: clamp(32px, 12cqi, 48px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.05em;
   }
 
   .about__card-sub {
     position: relative;
     z-index: 2;
     max-width: 100%;
+    font-size: 16px;
+    margin-top: 28px;
+  }
+
+  .about__figure {
+    right: 0;
+    bottom: -40px;
+    width: 29%;
+    max-width: 145px;
+  }
+
+  .about__text {
+    padding-top: 0;
+    min-width: 0;
+  }
+
+  .about__text .h2 {
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 26px;
+    max-width: 100%;
+  }
+
+  .about__text p {
+    font-size: 16px;
+    line-height: 1.5;
   }
 }
 
@@ -248,10 +283,6 @@
     white-space: normal;
   }
 
-  .about__br {
-    display: inline;
-  }
-
   .about__card-sub {
     font-size: 15px;
     margin-top: 20px;
@@ -279,74 +310,5 @@
 @media (prefers-reduced-motion: reduce) {
   .about__figure img {
     transition: none;
-  }
-}
-@media (max-width: 767px) {
-  .about {
-    padding-inline: 16px;
-    padding-bottom: 64px;
-    overflow-x: clip;
-  }
-
-  .about__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .about__card-wrap {
-    width: 100%;
-    min-width: 0;
-    padding-bottom: 20px;
-  }
-
-  .about__card {
-    width: 100%;
-    min-height: 290px;
-    padding: 40px 28px;
-    transform: rotate(-1deg);
-  }
-
-  .about__chips {
-    font-size: clamp(8px, 2.9cqi, 11px);
-    gap: 4px;
-    margin-bottom: 32px;
-  }
-
-  .about__card-title {
-    font-size: clamp(32px, 12cqi, 48px);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -.05em;
-  }
-
-  .about__card-sub {
-    font-size: 16px;
-    margin-top: 28px;
-  }
-
-  .about__figure {
-    right: 0;
-    bottom: -40px;
-    width: 29%;
-    max-width: 145px;
-  }
-
-  .about__text {
-    padding-top: 0;
-    min-width: 0;
-  }
-
-  .about__text .h2 {
-    font-size: 32px;
-    line-height: 1.1;
-    margin-bottom: 26px;
-    max-width: 100%;
-  }
-
-  .about__text p {
-    font-size: 16px;
-    line-height: 1.5;
   }
 }

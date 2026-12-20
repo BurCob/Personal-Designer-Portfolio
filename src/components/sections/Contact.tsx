@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import SectionLabel from "../ui/SectionLabel";
 import Icon from "../ui/icon/Icon";
+import { EMAIL_PATTERN } from "@/lib/inquiry";
 import { socials } from "@/lib/site";
 
 type FieldName = "name" | "email" | "need" | "budget" | "message";
@@ -17,6 +18,29 @@ const initialValues: Values = {
   budget: "",
   message: "",
 };
+
+function FormField({
+  label,
+  required,
+  className,
+  children,
+  feedback,
+}: {
+  label: string;
+  required?: boolean;
+  className: string;
+  children: ReactNode;
+  feedback: ReactNode;
+}) {
+  return (
+    <label className={className}>
+      {label}
+      {required ? " *" : ""}
+      {children}
+      {feedback}
+    </label>
+  );
+}
 
 export default function Contact() {
   const t = useTranslations("Contact");
@@ -47,7 +71,7 @@ export default function Contact() {
     if (name === "email") {
       if (!value.trim()) return t("errors.emailRequired");
 
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      if (!EMAIL_PATTERN.test(value)) {
         return t("errors.emailInvalid");
       }
     }
@@ -108,6 +132,12 @@ export default function Contact() {
     }
 
     return null;
+  }
+
+  function describedBy(name: FieldName) {
+    if (errors[name]) return `${name}-error`;
+    if (focusedField === name) return `${name}-hint`;
+    return undefined;
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -236,8 +266,12 @@ export default function Contact() {
         </div>
 
         <div className="form__row">
-          <label className={fieldClass("name")}>
-            {t("fields.name")} *
+          <FormField
+            label={t("fields.name")}
+            required
+            className={fieldClass("name")}
+            feedback={fieldFeedback("name")}
+          >
             <input
               id="name"
               name="name"
@@ -249,16 +283,16 @@ export default function Contact() {
               onBlur={() => handleBlur("name")}
               onChange={(e) => handleChange("name", e.target.value)}
               aria-invalid={!!errors.name}
-              aria-describedby={
-                errors.name ? "name-error" :
-                focusedField === "name" ? "name-hint" : undefined
-              }
+              aria-describedby={describedBy("name")}
             />
-            {fieldFeedback("name")}
-          </label>
+          </FormField>
 
-          <label className={fieldClass("email")}>
-            {t("fields.email")} *
+          <FormField
+            label={t("fields.email")}
+            required
+            className={fieldClass("email")}
+            feedback={fieldFeedback("email")}
+          >
             <input
               id="email"
               name="email"
@@ -271,17 +305,16 @@ export default function Contact() {
               onBlur={() => handleBlur("email")}
               onChange={(e) => handleChange("email", e.target.value)}
               aria-invalid={!!errors.email}
-              aria-describedby={
-                errors.email ? "email-error" :
-                focusedField === "email" ? "email-hint" : undefined
-              }
+              aria-describedby={describedBy("email")}
             />
-            {fieldFeedback("email")}
-          </label>
+          </FormField>
         </div>
 
-        <label className={fieldClass("need")}>
-          {t("fields.need")}
+        <FormField
+          label={t("fields.need")}
+          className={fieldClass("need")}
+          feedback={fieldFeedback("need")}
+        >
           <input
             id="need"
             name="need"
@@ -292,11 +325,13 @@ export default function Contact() {
             onBlur={() => handleBlur("need")}
             onChange={(e) => handleChange("need", e.target.value)}
           />
-          {fieldFeedback("need")}
-        </label>
+        </FormField>
 
-        <label className={fieldClass("budget")}>
-          {t("fields.budget")}
+        <FormField
+          label={t("fields.budget")}
+          className={fieldClass("budget")}
+          feedback={fieldFeedback("budget")}
+        >
           <input
             id="budget"
             name="budget"
@@ -307,11 +342,14 @@ export default function Contact() {
             onBlur={() => handleBlur("budget")}
             onChange={(e) => handleChange("budget", e.target.value)}
           />
-          {fieldFeedback("budget")}
-        </label>
+        </FormField>
 
-        <label className={fieldClass("message")}>
-          {t("fields.message")} *
+        <FormField
+          label={t("fields.message")}
+          required
+          className={fieldClass("message")}
+          feedback={fieldFeedback("message")}
+        >
           <textarea
             id="message"
             name="message"
@@ -324,13 +362,9 @@ export default function Contact() {
             onBlur={() => handleBlur("message")}
             onChange={(e) => handleChange("message", e.target.value)}
             aria-invalid={!!errors.message}
-            aria-describedby={
-              errors.message ? "message-error" :
-              focusedField === "message" ? "message-hint" : undefined
-            }
+            aria-describedby={describedBy("message")}
           />
-          {fieldFeedback("message")}
-        </label>
+        </FormField>
 
         <button type="submit" className="form__submit" disabled={sending}>
           {sending
@@ -357,5 +391,3 @@ export default function Contact() {
     </section>
   );
 }
-
-

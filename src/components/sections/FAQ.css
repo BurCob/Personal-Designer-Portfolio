@@ -16,11 +16,7 @@
   font-size: 12px;
 }
 .faq__cat {
-  --cat-body: var(--ink);
   --eye-patch: var(--ink);
-}
-
-.faq__cat {
   position: absolute;
   top: var(--pad-y);
   right: 1vw;

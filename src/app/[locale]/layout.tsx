@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { routing } from "@/i18n/routing";
-import { grotesk, inter } from "@/lib/fonts";
+import { grotesk, inter, manrope } from "@/lib/fonts";
+import { createJsonLd, serializeJsonLd } from "@/lib/json-ld";
 import { person, siteUrl } from "@/lib/site";
 import "./../globals.css";
 
@@ -71,6 +72,7 @@ export async function generateMetadata({
     },
     icons: {
       icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
         { url: "/icons/logo.svg", type: "image/svg+xml" },
         { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
         { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
@@ -92,26 +94,24 @@ export default async function RootLayout({
 
   const t = await getTranslations({ locale, namespace: "Meta" });
   const skip = await getTranslations({ locale, namespace: "Header" });
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: person.name,
-    jobTitle: t("jobTitle"),
+  const jsonLd = createJsonLd({
+    locale,
+    title: t("title"),
     description: t("description"),
-    url: `${siteUrl}/${locale}`,
-    image: `${siteUrl}/og.png`,
-    email: `mailto:${person.email}`,
-    sameAs: person.sameAs,
-    knowsLanguage: ["en", "uk"],
-  };
+    jobTitle: t("jobTitle"),
+    alternateName: locale === "uk" ? skip("logoLabel") : undefined,
+  });
 
   return (
-    <html lang={locale} className={`${inter.variable} ${grotesk.variable}`}>
+    <html
+      lang={locale}
+      className={`${inter.variable} ${grotesk.variable} ${manrope.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            __html: serializeJsonLd(jsonLd),
           }}
         />
         <NextIntlClientProvider locale={locale}>

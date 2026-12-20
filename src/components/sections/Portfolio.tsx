@@ -1,12 +1,12 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { works, caseStudy } from "@/data/projects";
 import SectionLabel from "../ui/SectionLabel";
 import CatArt, { CAT_FACE } from "../ui/Cat";
+import Reveal from "../ui/Reveal";
 
 const Slideshow = dynamic(() => import("../ui/Slideshow"));
-import { works, caseStudy } from "@/data/projects";
-import Reveal from "../ui/Reveal";
 
 export default function Portfolio() {
   const t = useTranslations("Portfolio");
