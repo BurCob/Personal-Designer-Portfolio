@@ -6,15 +6,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const languages = {
     en: `${siteUrl}/en`,
     uk: `${siteUrl}/uk`,
+    "x-default": `${siteUrl}/en`,
   };
 
   return [
-    {
-      url: siteUrl,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
     {
       url: `${siteUrl}/en`,
       lastModified,
