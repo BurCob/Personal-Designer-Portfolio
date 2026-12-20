@@ -1,7 +1,9 @@
 :root {
   --ink: #101110;
+  --ink-soft: #1b1d1a;
   --charcoal: #202320;
   --lime: #dbff35;
+  --lime-bright: #d8ff35;
   --leaf: #91d94a;
   --offwhite: #f2f1ea;
   --stone: #777c75;
@@ -12,12 +14,11 @@
   --error: #ff5a4d;
   --olive: #a3b82c;
   --ff-body: var(--font-inter), "Inter", system-ui, sans-serif;
-  --ff-head: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --ff-head: var(--font-grotesk), var(--font-manrope), "Space Grotesk", "Manrope", system-ui, sans-serif;
+  --site-max-width: 1920px;
   --pad-x: 20px;
   --pad-y: 56px;
-  --header-h: 96px;
-  --fs-display: 44px;
-  --fs-accent: 16.5vw;
+  --header-h: 68px;
   --fs-heading: 36px;
   --fs-num: 40px;
 }
@@ -26,8 +27,7 @@
   :root {
     --pad-x: 40px;
     --pad-y: 80px;
-    --fs-display: 96px;
-    --fs-accent: 18vw;
+    --header-h: 72px;
     --fs-heading: 56px;
     --fs-num: 48px;
   }
@@ -37,8 +37,7 @@
   :root {
     --pad-x: 64px;
     --pad-y: 120px;
-    --fs-display: 152px;
-    --fs-accent: min(22vw, 340px);
+    --header-h: 70px;
     --fs-heading: 76px;
     --fs-num: 76px;
   }

@@ -9,7 +9,7 @@
 .faq-item__head {
   width: 100%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 24px;
   padding: 24px 0;
   background: none;
@@ -34,6 +34,7 @@
   font-weight: 400;
   line-height: 1.5;
   min-width: 0;
+  align-self: center;
 }
 
 .faq-item__body {
@@ -115,20 +116,4 @@
   .faq-item__body p {
     font-size: 14px;
   }
-}
-.faq-item .faq-item__head {
-  display: flex;
-  align-items: center;
-}
-
-.faq-item .faq-item__q {
-  align-self: center;
-  margin: 0;
-}
-.faq-item__head {
-  align-items: center !important;
-}
-
-.faq-item__q {
-  align-self: center !important;
 }

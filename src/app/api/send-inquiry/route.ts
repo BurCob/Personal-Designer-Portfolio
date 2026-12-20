@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import {
+  EMAIL_PATTERN,
   inquiryError,
   isInquiryLocale,
   localeFromHeader,
@@ -8,8 +9,6 @@ import {
   type InquiryLocale,
 } from "@/lib/inquiry";
 import { rateLimit } from "@/lib/rate-limit";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEFAULT_INQUIRY_TO = "admin@burcob.online";
 const DEFAULT_SMTP_HOST = "smtp.zoho.eu";
 const DEFAULT_SMTP_PORT = 465;

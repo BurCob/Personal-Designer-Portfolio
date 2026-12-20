@@ -1,6 +1,8 @@
-export const locales = ["en", "uk"] as const;
+import { routing } from "@/i18n/routing";
 
-export type InquiryLocale = (typeof locales)[number];
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export type InquiryLocale = (typeof routing.locales)[number];
 
 const messages = {
   en: {
@@ -24,7 +26,10 @@ const messages = {
 export type InquiryError = keyof (typeof messages)["en"];
 
 export function isInquiryLocale(value: unknown): value is InquiryLocale {
-  return value === "en" || value === "uk";
+  return (
+    typeof value === "string" &&
+    (routing.locales as readonly string[]).includes(value)
+  );
 }
 
 export function localeFromHeader(header: string | null): InquiryLocale {

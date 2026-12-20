@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { grotesk, inter } from "@/lib/fonts";
+import { grotesk, inter, manrope } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,10 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${grotesk.variable} ${manrope.variable}`}
+    >
       <body>
         <div className="not-found not-found--global">
           <p className="not-found__code">404</p>

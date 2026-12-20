@@ -16,13 +16,4 @@
 @import "../components/ui/FAQItem.css";
 @import "../components/sections/Contact.css";
 @import "../components/layout/Footer.css";
-/* @import "../components/ui/Slideshow.css"; */
 @import "../components/sections/Portfolio.css";
-
-.form input:focus-visible,
-.form textarea:focus-visible,
-.form label.is-focused input:focus-visible,
-.form label.is-focused textarea:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 2px;
-}

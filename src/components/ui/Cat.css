@@ -1,5 +1,4 @@
 .cat {
-  --cat-body: #1a1c19;
   display: block;
   height: auto;
 }
@@ -45,14 +44,6 @@
   --look-y: -38%;
 }
 
-.cat-art img,
-.cat-art__eyes {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 .cat-art img {
   position: static;
   display: block;
@@ -73,7 +64,7 @@
   position: absolute;
   inset: -35% -30%;
   border-radius: 50%;
-  background: var(--eye-patch, #1b1d1a);
+  background: var(--eye-patch, var(--ink-soft));
 }
 
 .cat-art__eye::after {
@@ -127,7 +118,7 @@
 }
 
 .cat-art__patch {
-  fill: var(--eye-patch, #1b1d1a);
+  fill: var(--eye-patch, var(--ink-soft));
 }
 
 .cat-art__smile {
@@ -151,12 +142,6 @@
 .cat-art__smile {
   transition-duration: var(--cat-speed);
   transition-timing-function: ease-in-out;
-}
-
-.cat-art__hide {
-  display: none;
-  position: absolute;
-  background: var(--cat-hide, var(--charcoal));
 }
 
 @media (hover: none) {

@@ -53,7 +53,7 @@ textarea {
 }
 
 main {
-  max-width: 1920px;
+  max-width: var(--site-max-width);
   margin: 0 auto;
 }
 
@@ -218,5 +218,5 @@ main {
 .about .section-label,
 .works .section-label,
 .case .section-label {
-  color: #D8FF35;
+  color: var(--lime-bright);
 }
