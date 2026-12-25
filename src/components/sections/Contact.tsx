@@ -187,6 +187,7 @@ export default function Contact() {
           ...values,
           locale,
           company_website: honeypot,
+          pageUrl: window.location.href,
         }),
       });
 

@@ -1,5 +1,12 @@
 import nodemailer from "nodemailer";
 import {
+  collectUtm,
+  forwardInquiryToCrm,
+  isCrmWebhookConfigured,
+  resolvePageUrl,
+  resolvePhone,
+} from "@/lib/crm-webhook";
+import {
   EMAIL_PATTERN,
   inquiryError,
   isInquiryLocale,
@@ -9,6 +16,7 @@ import {
   type InquiryLocale,
 } from "@/lib/inquiry";
 import { rateLimit } from "@/lib/rate-limit";
+
 const DEFAULT_INQUIRY_TO = "admin@burcob.online";
 const DEFAULT_SMTP_HOST = "smtp.zoho.eu";
 const DEFAULT_SMTP_PORT = 465;
@@ -26,6 +34,87 @@ function smtpSettings() {
   const pass = process.env.SMTP_PASSWORD || "";
 
   return { host, port, user, pass };
+}
+
+function smtpReady() {
+  const smtp = smtpSettings();
+  const recipient = inquiryRecipient();
+
+  if (!smtp.user || !smtp.pass || !Number.isInteger(smtp.port)) {
+    console.error(
+      "Inquiry email error: SMTP_USER, SMTP_PASSWORD, or SMTP_PORT is missing or invalid.",
+    );
+    return false;
+  }
+
+  if (!EMAIL_PATTERN.test(recipient) || !EMAIL_PATTERN.test(smtp.user)) {
+    console.error(
+      "Inquiry email error: INQUIRY_TO_EMAIL or SMTP_USER is not a valid address.",
+    );
+    return false;
+  }
+
+  return true;
+}
+
+async function sendInquiryEmail({
+  name,
+  email,
+  need,
+  budget,
+  message,
+}: {
+  name: string;
+  email: string;
+  need: string;
+  budget: string;
+  message: string;
+}) {
+  const smtp = smtpSettings();
+  const recipient = inquiryRecipient();
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.port === 465,
+      requireTLS: smtp.port === 587,
+      auth: {
+        user: smtp.user,
+        pass: smtp.pass,
+      },
+    });
+
+    await transporter.sendMail({
+      from: {
+        name: "Portfolio form",
+        address: smtp.user,
+      },
+      to: recipient,
+      replyTo: email,
+      subject: `New project inquiry from ${name}`,
+      text: `
+NEW PROJECT INQUIRY
+
+Name: ${name}
+Email: ${email}
+
+What do you need?
+${need || "Not specified"}
+
+Approximate budget:
+${budget || "Not specified"}
+
+PROJECT DESCRIPTION:
+${message}
+      `,
+    });
+
+    return true;
+  } catch (error) {
+    console.error("Inquiry email error:", error);
+    return false;
+  }
 }
 
 function errorResponse(
@@ -120,64 +209,43 @@ export async function POST(request: Request) {
     return errorResponse(locale, "invalidForm", 400);
   }
 
-  const smtp = smtpSettings();
+  const canSendEmail = smtpReady();
+  const canForwardCrm = isCrmWebhookConfigured();
 
-  if (!smtp.user || !smtp.pass || !Number.isInteger(smtp.port)) {
-    console.error(
-      "Inquiry email error: SMTP_USER, SMTP_PASSWORD, or SMTP_PORT is missing or invalid.",
-    );
+  if (!canSendEmail && !canForwardCrm) {
     return errorResponse(locale, "unavailable", 500);
   }
 
-  const recipient = inquiryRecipient();
+  const pageUrl = resolvePageUrl(
+    body.pageUrl,
+    request.headers.get("referer"),
+  );
+  const phone = resolvePhone(body.phone);
+  const utm = collectUtm(body, pageUrl);
+  const fields: Record<string, string> = { locale };
+  if (need) fields.need = need;
+  if (budget) fields.budget = budget;
 
-  if (!EMAIL_PATTERN.test(recipient) || !EMAIL_PATTERN.test(smtp.user)) {
-    console.error(
-      "Inquiry email error: INQUIRY_TO_EMAIL or SMTP_USER is not a valid address.",
-    );
-    return errorResponse(locale, "unavailable", 500);
-  }
+  const [emailSent, crmSent] = await Promise.all([
+    canSendEmail
+      ? sendInquiryEmail({ name, email, need, budget, message })
+      : Promise.resolve(false),
+    canForwardCrm
+      ? forwardInquiryToCrm({
+          name,
+          email,
+          phone,
+          message,
+          pageUrl,
+          utm,
+          fields,
+        })
+      : Promise.resolve(false),
+  ]);
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: smtp.host,
-      port: smtp.port,
-      secure: smtp.port === 465,
-      requireTLS: smtp.port === 587,
-      auth: {
-        user: smtp.user,
-        pass: smtp.pass,
-      },
-    });
-
-    await transporter.sendMail({
-      from: {
-        name: "Portfolio form",
-        address: smtp.user,
-      },
-      to: recipient,
-      replyTo: email,
-      subject: `New project inquiry from ${name}`,
-      text: `
-NEW PROJECT INQUIRY
-
-Name: ${name}
-Email: ${email}
-
-What do you need?
-${need || "Not specified"}
-
-Approximate budget:
-${budget || "Not specified"}
-
-PROJECT DESCRIPTION:
-${message}
-      `,
-    });
-
+  if (emailSent || crmSent) {
     return Response.json({ success: true });
-  } catch (error) {
-    console.error("Inquiry email error:", error);
-    return errorResponse(locale, "unavailable", 500);
   }
+
+  return errorResponse(locale, "unavailable", 500);
 }
